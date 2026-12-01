@@ -1,0 +1,320 @@
+<!doctype html>
+<!--
+  SALES.IO CYBER MONDAY - UPSELL (shown after the $97/mo Stripe checkout redirects here)
+  Yes -> Stripe payment link, $3,500 one-time ("Sales.io Program"). Stripe payment links cannot charge the saved
+         card in one click, so the buyer re-enters payment (Stripe Link / Apple Pay can autofill).
+  No  -> href on the "No thanks" link (placeholder /community/welcome; pending: Skool invite or a thank-you page).
+  Not on this page (flow only): Day 21 offer of 3 months 1:1 at $10k, with the $10k guarantee.
+  Offer (James, Nov 30): $3,500 = 4 weeks of 1:1 coaching + the annual group coaching program + done-for-you GrokBot (Core build).
+  PENDING JJ: offer name, spot count + end date, how the annual program relates to the $97/mo community.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Step - Sales.io</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<!-- Meta pixel + GHL tracking go here. Fire Purchase (Community, $97) on load. -->
+<style>
+:root{
+  --black:#000000; --panel:#141414; --card:#0B0B0B;
+  --glass:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.07);
+  --w:#FFFFFF; --w-87:rgba(255,255,255,.87); --w-70:rgba(255,255,255,.70);
+  --w-56:rgba(255,255,255,.56); --w-38:rgba(255,255,255,.38);
+  --pos:#6DCF6D;
+  --orb-a:#085918; --orb-b:#005E13; --orb-c:#33DE55;
+  --f-display:"Inter Display","Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --f-body:"Satoshi","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --f-display-vf:'opsz' 32;
+  --shell:880px; --gutter:60px;
+  --r-card:20px; --r-ctl:10px; --r-pill:100px;
+  --card-fill:linear-gradient(180deg,rgba(59,59,59,.5) 0%,rgba(0,0,0,.9) 100%);
+  --btn-fill:linear-gradient(180deg,#FFFFFF 0%,#CCCCCC 85%,#A9A9A9 100%);
+  --hero-glow:radial-gradient(ellipse 60% 100% at 50% 0%,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,transparent 72%);
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--black);color:var(--w);font-family:var(--f-body);
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3{margin:0;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-weight:500;letter-spacing:-.04em;line-height:1.1;text-wrap:balance;}
+p{margin:0;}
+.shell{max-width:var(--shell);margin:0 auto;padding-inline:var(--gutter);}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:128px 128px;}
+body>*:not(.noise){position:relative;z-index:2;}
+
+/* progress */
+.prog{background:var(--panel);border-bottom:1px solid var(--line-soft);padding:14px 20px 16px;}
+.prog-in{max-width:var(--shell);margin:0 auto;display:flex;flex-direction:column;gap:9px;}
+.prog-txt{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--w-70);}
+.prog-txt b{color:var(--w);font-weight:600;}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;}
+.bar i{display:block;height:100%;width:66%;border-radius:6px;background:linear-gradient(90deg,#9a9a9a,#fff);}
+
+.nav-in{max-width:1200px;margin:0 auto;padding:18px var(--gutter);display:flex;align-items:center;justify-content:center;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:1.35rem;font-weight:500;letter-spacing:-.04em;color:var(--w);}
+.brand svg{width:26px;height:26px;flex:none;}
+
+.hero{padding:40px 0 70px;text-align:center;position:relative;isolation:isolate;}
+.hero::before{content:"";position:absolute;inset:-60px -20% auto;height:520px;z-index:-1;pointer-events:none;background:var(--hero-glow);}
+.hero-in{display:flex;flex-direction:column;align-items:center;gap:22px;}
+.done{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--w-87);
+  border:1px solid rgba(109,207,109,.35);background:rgba(109,207,109,.07);border-radius:var(--r-pill);padding:7px 15px 7px 9px;}
+.done .tick{width:20px;height:20px;border-radius:50%;background:rgba(109,207,109,.16);display:flex;align-items:center;justify-content:center;color:var(--pos);}
+.done .tick svg{width:11px;height:11px;}
+.wait{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--w-56);}
+h1{font-size:clamp(2.3rem,5.6vw,3.4rem);max-width:17ch;}
+.lede{font-size:1.15rem;color:var(--w-70);max-width:52ch;}
+.lede b{color:var(--w);font-weight:600;}
+
+/* offer card */
+.offer{margin-top:14px;width:100%;max-width:620px;border:1px solid var(--line-2);border-radius:var(--r-card);overflow:hidden;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.12),transparent 70%),#0E0E0E;text-align:left;}
+.offer-top{padding:28px 30px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap;}
+.offer-top .lbl{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-56);margin-bottom:8px;}
+.offer-top h2{font-size:1.6rem;}
+.price{text-align:right;}
+.price b{display:block;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:3rem;font-weight:500;letter-spacing:-.04em;line-height:1;}
+.price small{display:block;font-size:13px;color:var(--w-56);margin-top:6px;}
+.offer ul{list-style:none;margin:0;padding:24px 30px;display:flex;flex-direction:column;gap:14px;}
+.offer li{display:flex;gap:12px;align-items:flex-start;color:var(--w-87);font-size:16px;line-height:1.45;}
+.offer li small{display:block;color:var(--w-56);font-size:14px;margin-top:2px;}
+.offer li .tick{width:22px;height:22px;border-radius:50%;flex:none;margin-top:1px;background:rgba(109,207,109,.12);
+  border:1px solid rgba(109,207,109,.38);display:flex;align-items:center;justify-content:center;color:var(--pos);}
+.offer li .tick svg{width:11px;height:11px;}
+.math{margin:0 30px 26px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--glass);font-size:14px;color:var(--w-70);}
+.math b{color:var(--w);font-weight:600;}
+
+.cta{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;margin-top:10px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:620px;
+  background:var(--btn-fill);color:#000;text-decoration:none;cursor:pointer;border:none;
+  font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:1.2rem;font-weight:600;letter-spacing:-.02em;border-radius:var(--r-ctl);padding:22px 30px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 30px -12px rgba(255,255,255,.35);
+  transition:transform .16s ease,filter .16s ease;}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04);}
+.cta-sub{font-size:13px;color:var(--w-56);}
+.no{margin-top:8px;font-size:14px;color:var(--w-56);text-decoration:underline;text-underline-offset:3px;}
+.no:hover{color:var(--w-87);}
+
+/* compare */
+.compare{padding:80px 0 100px;background:var(--panel);border-top:1px solid var(--line-soft);}
+.compare h2{font-size:clamp(1.8rem,4vw,2.4rem);text-align:center;margin-bottom:34px;}
+.tbl{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--card);}
+.tr{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line-soft);}
+.tr:first-child{border-top:0;}
+.tr > div{padding:16px 20px;font-size:14.5px;color:var(--w-70);line-height:1.45;}
+.tr > div:first-child{color:var(--w-56);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;}
+.tr.head > div{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:1.1rem;color:var(--w);letter-spacing:-.02em;text-transform:none;font-weight:500;}
+.tr.head small{display:block;font-family:var(--f-body);font-size:12.5px;color:var(--w-56);letter-spacing:0;margin-top:2px;}
+.tr .pro{background:rgba(255,255,255,.045);color:var(--w);}
+.flag-note{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,225,150,.75);text-align:center;margin-top:18px;}
+
+footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:center;}
+.foot-links{display:flex;gap:20px;justify-content:center;font-size:13.5px;margin-bottom:12px;}
+.foot-links a{color:var(--w-70);text-decoration:none;}
+.disclaim{font-size:11.5px;line-height:1.7;color:var(--w-38);max-width:80ch;margin:0 auto;}
+
+:focus-visible{outline:2px solid rgba(255,255,255,.65);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+@media (max-width:860px){
+  :root{--gutter:20px;}
+  .hero{padding:28px 0 64px;}
+  .offer-top{padding:22px 20px 20px;}
+  .price{text-align:left;}
+  .offer ul{padding:20px;}
+  .math{margin:0 20px 22px;}
+  .compare{padding:64px 0;}
+  .tr{grid-template-columns:1fr 1fr;}
+  .tr > div:first-child{grid-column:1 / -1;padding-bottom:0;}
+  .tr.head > div:first-child{display:none;}
+  .tr > div{padding:12px 14px;font-size:13.5px;}
+}
+
+/* ===== Sprint upsell additions ===== */
+.flag{display:inline-block;border:1px dashed rgba(255,210,95,.45);background:rgba(255,210,95,.06);
+  color:rgba(255,225,150,.9);border-radius:8px;padding:1px 8px;font-size:.88em;}
+.scar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.scar span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--w-87);
+  border:1px solid var(--line-2);border-radius:var(--r-pill);padding:7px 14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.step{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);padding:24px 22px;display:flex;flex-direction:column;gap:10px;}
+.step .n{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:1rem;color:var(--w-56);letter-spacing:-.02em;}
+.step h3{font-size:1.2rem;letter-spacing:-.03em;}
+.step p{font-size:14.5px;color:var(--w-70);line-height:1.5;}
+.proofs{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.proofs div{position:relative;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--card-fill);padding:20px 10px 18px;}
+.proofs div::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);}
+.proofs b{display:block;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:1.9rem;font-weight:500;letter-spacing:-.04em;line-height:1.05;}
+.proofs small{display:block;font-size:12.5px;color:var(--w-56);margin-top:6px;line-height:1.35;}
+@media (max-width:860px){
+  .steps{grid-template-columns:minmax(0,1fr);}
+  .proofs{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .prog{padding:10px 16px 12px;}
+  .prog-txt{font-size:12px;}
+  .nav-in{padding:12px var(--gutter);}
+  .hero{padding:10px 0 56px;}
+  .hero-in{gap:14px;}
+  h1{font-size:clamp(1.9rem,8.6vw,2.5rem);}
+  .lede{font-size:1rem;line-height:1.55;}
+  .scar{gap:8px;flex-wrap:nowrap;}
+  .scar span{font-size:10.5px;padding:6px 10px;letter-spacing:.1em;white-space:nowrap;}
+  .scar .flag{padding:0 5px;}
+  .offer{margin-top:4px;}
+  .offer-top{align-items:flex-end;flex-wrap:nowrap;gap:12px;}
+  .offer-top h2{font-size:1.25rem;}
+  .price{text-align:right;flex:none;}
+  .price b{font-size:2.2rem;}
+  .price small{font-size:11.5px;max-width:13ch;margin-left:auto;}
+  .offer li{font-size:15px;}
+  .math{font-size:13.5px;}
+  .btn{padding:19px 24px;font-size:1.1rem;}
+  .no{display:inline-block;padding:12px 8px;margin-top:0;}
+  .foot-links a{display:inline-block;padding:12px 8px;}
+  .step{padding:20px;}
+}
+/* keep glows from widening the page on phones */
+@supports (overflow:clip){html,body{overflow-x:clip;}}
+/* ===== Mobile: sticky buy bar ===== */
+.mbar{display:none;}
+@media (max-width:860px){
+  body>.mbar{position:fixed;z-index:70;}
+  .mbar{display:flex;left:0;right:0;bottom:0;align-items:center;gap:12px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(0,0,0,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease;}
+  .mbar.on{transform:none;}
+  .mbar .mtxt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;}
+  .mbar .mtxt b{font-size:14.5px;font-weight:600;white-space:nowrap;}
+  .mbar .mtxt small{font-size:12px;color:var(--w-56);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .mbar .btn{flex:none;width:auto;max-width:none;padding:14px 20px;font-size:1rem;}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));}
+}
+
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<div class="prog">
+  <div class="prog-in">
+    <div class="prog-txt"><span><b>Step 2 of 3:</b> One last offer</span><span>Your membership is active</span></div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<div class="nav-in">
+  <span class="brand" aria-label="sales.io">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-45 16 16)">
+      <path d="M23.5 10 A5.8 5.8 0 1 1 16 15.2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M8.5 22 A5.8 5.8 0 1 1 16 16.8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    </g></svg>
+    sales.io
+  </span>
+</div>
+
+<section class="hero">
+  <div class="shell hero-in">
+    <span class="done"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>You're in. $97/mo is locked for life.</span>
+    <span class="wait">Before You Go</span>
+    <h1>Want To Be Coached 1:1 For The Next 4 Weeks?</h1>
+    <p class="lede">4 weeks of 1:1 coaching, <b>a full year in the annual group coaching program</b>, and <b>a done-for-you GrokBot</b> built for you. Only 10 people get in.</p>
+
+    <div class="scar">
+      <span>Only 10 spots</span>
+      <span>Ends Fri Dec 4</span>
+    </div>
+
+    <div class="offer">
+      <div class="offer-top">
+        <div>
+          <div class="lbl">Sales.io Program</div>
+          <h2>1:1 Coaching, A Year Of Group Coaching + GrokBot</h2>
+        </div>
+        <div class="price"><b>$3,500</b><small>One-time payment</small></div>
+      </div>
+      <ul>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>4 weeks of 1:1 coaching<small>Your calls, your numbers, your next move</small></span></li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>The annual group coaching program<small>12 months of group coaching</small></span></li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>Done-for-you GrokBot (Core build)<small>Your AI sales team, built by our team. You connect your tools with our step-by-step guide. The GrokBot subscription itself is billed separately by x.ai.</small></span></li>
+      </ul>
+      <div class="math">GrokBot Core on its own is $3,500 this week. <b>Here you get it plus 4 weeks of 1:1 and a year of group coaching, for the same $3,500.</b> No application, no sales call. When the 10 spots are gone, this offer closes.</div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" data-accept data-main-cta data-watch href="https://buy.stripe.com/6oU5kE4SKcmT9lp90Xd7q2H" target="_top">Yes, Claim My Spot <span aria-hidden="true">&#8599;</span></a>
+      <span class="cta-sub">Secure checkout by Stripe. Card, bank, Cash App Pay or Klarna.</span>
+      <a class="no" data-decline href="/community/welcome">No thanks, I'll stick with the community</a>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="shell">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Book Your Kickoff</h3>
+        <p>Right after checkout you book your first 1:1 and fill in your GrokBot intake so we can start building.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>Work 1:1 For 4 Weeks</h3>
+        <p>Bring your real calls and numbers and get coached 1:1 for 4 weeks.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Keep Going All Year</h3>
+        <p>The annual group coaching program keeps you sharp for the next 12 months.</p>
+      </div>
+    </div>
+
+    <div class="proofs">
+      <div><b>$400k</b><small>In 27 days<br>Mino Lee</small></div>
+      <div><b>$42k</b><small>Closer month</small></div>
+      <div><b>$230k</b><small>Webinar day</small></div>
+      <div><b>$80k</b><small>Cash collected in October<br>Will Smit</small></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <div class="foot-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+    <p class="disclaim">Earnings disclaimer: results shown are not typical and are not a guarantee of income. Your results depend on your effort, experience and market. Sales.io does not guarantee earnings or results of any kind. GrokBot is a product of x.ai; Sales.io is not affiliated with or endorsed by x.ai.</p>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY BAR (phones only) -->
+<div class="mbar" data-mbar data-always>
+  <div class="mtxt"><b>$3,500 &middot; one-time</b><small>Secure checkout by Stripe</small></div>
+  <a class="btn" data-accept href="https://buy.stripe.com/6oU5kE4SKcmT9lp90Xd7q2H" target="_top">Claim My Spot <span aria-hidden="true">&#8599;</span></a>
+</div>
+<script>
+/* mobile sticky bar: show once the main button scrolls away, hide when another buy button is on screen */
+(function(){
+  var bar = document.querySelector("[data-mbar]");
+  if(!bar || !("IntersectionObserver" in window)) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    var past = bar.hasAttribute("data-always") || document.querySelector("[data-main-cta]").getBoundingClientRect().bottom < 0;
+    bar.classList.toggle("on", past && seen.size === 0);
+  });
+  document.querySelectorAll("[data-watch]").forEach(function(el){ io.observe(el); });
+  window.addEventListener("scroll", function(){
+    var past = bar.hasAttribute("data-always") || document.querySelector("[data-main-cta]").getBoundingClientRect().bottom < 0;
+    bar.classList.toggle("on", past && seen.size === 0);
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>

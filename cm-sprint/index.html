@@ -1,0 +1,682 @@
+<!doctype html>
+<!--
+  SALES.IO CYBER MONDAY - LANDING PAGE (sales.io/cybmon)
+  Offer: Sales.io Community, normally $297/mo, Cyber Monday $97/mo locked for life. Ends Fri Dec 4 2026, 11:59pm ET.
+
+  Flow: Join Now -> Stripe payment link ($97/mo, Sales.io Community) -> Stripe redirects to the upsell page.
+  STRIPE SETUP: on the $97/mo payment link, set After payment > Redirect to your upsell page URL.
+  Swap notes:
+  - DEADLINE lives in the script at the bottom. It is a real deadline and never resets.
+  - Items with class="flag" are waiting on JJ. Remove the class once confirmed.
+  - Brand override (JJ, Nov 25): no qualification grid, no $5k gate on community pages.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales.io Community - Cyber Monday $97/Mo For Life</title>
+<meta name="description" content="Coaching calls 6 days a week, call reviews, and coaching from a $60k/month closer coach. Cyber Monday: lock in $97/mo for life, normally $297. Ends Fri Dec 4.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+
+<!-- Meta pixel + GHL tracking go here. Fire ViewContent on load. -->
+
+<style>
+:root{
+  --black:#000000; --panel:#141414; --card:#0B0B0B;
+  --glass:rgba(255,255,255,.05); --scrim:rgba(0,0,0,.80);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.07);
+  --w:#FFFFFF; --w-87:rgba(255,255,255,.87); --w-70:rgba(255,255,255,.70);
+  --w-56:rgba(255,255,255,.56); --w-38:rgba(255,255,255,.38);
+  --pos:#6DCF6D; --star:#FFD25F;
+  --orb-a:#085918; --orb-b:#005E13; --orb-c:#33DE55;
+
+  --f-display:"Inter Display","Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --f-body:"Satoshi","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --f-display-vf:'opsz' 32;
+  --ls-display:-.04em; --ls-h3:-.03em;
+
+  --shell:1080px; --gutter:60px; --sec-y:120px; --sec-y-sm:64px;
+  --r-card:20px; --r-ctl:10px; --r-pill:100px;
+
+  --card-fill:linear-gradient(180deg,rgba(59,59,59,.5) 0%,rgba(0,0,0,.9) 100%);
+  --btn-fill:linear-gradient(180deg,#FFFFFF 0%,#CCCCCC 85%,#A9A9A9 100%);
+  --hero-glow:radial-gradient(ellipse 60% 100% at 50% 0%,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,transparent 72%);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--black);color:var(--w);font-family:var(--f-body);
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3,.dsp{margin:0;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-weight:500;letter-spacing:var(--ls-display);line-height:1.1;text-wrap:balance;}
+h1{font-size:clamp(2.4rem,6vw,3.6rem);}
+h2{font-size:clamp(2rem,4.6vw,2.8125rem);}
+h3{font-size:clamp(1.15rem,2.2vw,1.35rem);letter-spacing:var(--ls-h3);line-height:1.2;}
+p{margin:0;}
+.shell{max-width:var(--shell);margin:0 auto;padding-inline:var(--gutter);}
+section{padding-block:var(--sec-y);position:relative;}
+.band{background:var(--panel);border-block:1px solid var(--line-soft);}
+
+/* noise */
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:128px 128px;}
+body>*:not(.noise){position:relative;z-index:2;}
+
+/* glow + orb */
+.glow{position:relative;isolation:isolate;}
+.glow::before{content:"";position:absolute;inset:-10% -20% auto;height:520px;z-index:-1;
+  pointer-events:none;background:var(--hero-glow);}
+.orb{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(120px);
+  opacity:.16;z-index:-1;pointer-events:none;
+  background:conic-gradient(var(--orb-a) 0deg,var(--orb-b) 55deg,var(--orb-c) 180deg,var(--orb-a) 360deg);}
+
+/* strip + nav */
+.strip{background:var(--panel);border-bottom:1px solid var(--line-soft);
+  text-align:center;padding:11px 24px;font-size:13px;color:var(--w-70);}
+.strip b{color:var(--w);font-weight:600;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);
+  font-variation-settings:var(--f-display-vf);font-size:1.35rem;font-weight:500;
+  letter-spacing:var(--ls-display);color:var(--w);text-decoration:none;}
+.brand svg{width:26px;height:26px;flex:none;color:var(--w);}
+.nav{position:sticky;top:0;z-index:60;background:var(--scrim);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);}
+.nav-in{max-width:1200px;margin:0 auto;padding:18px var(--gutter);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;}
+
+/* pill */
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-body);
+  font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--w-87);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 17px;white-space:nowrap;}
+.livedot i{width:6px;height:6px;border-radius:50%;background:var(--pos);display:block;
+  box-shadow:0 0 0 0 rgba(109,207,109,.5);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(109,207,109,.5);}70%{box-shadow:0 0 0 7px rgba(109,207,109,0);}100%{box-shadow:0 0 0 0 rgba(109,207,109,0);}}
+.pill .tnum{font-variant-numeric:tabular-nums;color:var(--w);}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--btn-fill);color:#000;text-decoration:none;cursor:pointer;border:none;
+  font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:1.02rem;font-weight:600;letter-spacing:-.02em;border-radius:var(--r-ctl);
+  padding:20px 40px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 30px -12px rgba(255,255,255,.35);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 38px -14px rgba(255,255,255,.5);}
+.btn:active{transform:translateY(0);}
+.btn-lg{width:100%;max-width:440px;padding:22px 30px;font-size:1.12rem;}
+.cta-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.cta-sub{font-size:13px;color:var(--w-56);text-align:center;}
+
+/* section head */
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;margin-bottom:48px;}
+.sec-head .lede{color:var(--w-70);font-size:1.1rem;max-width:58ch;}
+
+/* hero */
+.hero{padding-block:64px 110px;text-align:center;}
+.hero-in{display:flex;flex-direction:column;align-items:center;gap:26px;}
+.hero h1{max-width:16ch;}
+.sub{font-size:1.15rem;color:var(--w-70);max-width:56ch;}
+.sub b{color:var(--w);font-weight:600;}
+.proof-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;}
+.avatars{display:flex;}
+.avatars span{width:34px;height:34px;border-radius:50%;border:2px solid var(--black);
+  margin-left:-9px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-display);font-size:12px;font-weight:600;color:#0A0A0A;}
+.avatars span:first-child{margin-left:0;}
+.proof-txt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+.stars{color:var(--star);font-size:12px;letter-spacing:2px;line-height:1;}
+.proof-txt small{font-size:13.5px;color:var(--w-70);}
+.proof-txt small b{color:var(--w);font-weight:600;}
+.proof-txt .dot{margin:0 7px;color:var(--w-38);}
+
+/* clock */
+.clock{display:flex;gap:10px;justify-content:center;}
+.clock div{min-width:78px;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.clock b{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:1.85rem;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;}
+.clock small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-56);}
+.clock-label{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--w-56);margin-bottom:-12px;}
+
+/* media placeholder */
+.stage{width:100%;max-width:880px;margin:18px auto 0;aspect-ratio:16/9;border-radius:var(--r-card);
+  border:1px solid var(--line);
+  background:radial-gradient(ellipse 70% 90% at 50% 25%,rgba(255,255,255,.11),transparent 65%),
+             linear-gradient(180deg,#171717,#080808);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.ph-note{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--w-38);text-align:center;}
+.ph-icon{width:58px;height:58px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;color:var(--w-56);}
+.ph-icon svg{width:22px;height:22px;}
+
+/* bullets (what you get) */
+.bullets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;}
+.bul{grid-column:span 2;border:1px solid var(--line);border-radius:var(--r-card);
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.07),transparent 70%),var(--card);
+  padding:28px 26px;display:flex;flex-direction:column;gap:14px;
+  transition:border-color .2s ease,transform .2s ease;}
+.bul:nth-child(4),.bul:nth-child(5){grid-column:span 3;}
+.bul:hover{border-color:var(--line-2);transform:translateY(-2px);}
+.tick{width:26px;height:26px;border-radius:50%;flex:none;
+  background:rgba(109,207,109,.12);border:1px solid rgba(109,207,109,.38);
+  display:flex;align-items:center;justify-content:center;color:var(--pos);}
+.tick svg{width:12px;height:12px;}
+.bul p{color:var(--w-70);font-size:1rem;line-height:1.55;}
+
+/* testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.tcard{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 80% 70% at 50% 0%,rgba(255,255,255,.09),transparent 68%),var(--card);}
+.tcard .num{padding:30px 28px 0;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:clamp(1.7rem,3vw,2.1rem);font-weight:500;letter-spacing:-.04em;line-height:1.1;}
+.tcard .num span{color:var(--w-56);}
+.tcard .body{padding:16px 28px 28px;display:flex;flex-direction:column;gap:20px;flex:1;}
+.tcard blockquote{margin:0;color:var(--w-70);font-size:1rem;line-height:1.55;flex:1;}
+.who{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line-soft);}
+.who .ava{width:40px;height:40px;border-radius:50%;flex:none;border:1px dashed var(--line-2);
+  background:linear-gradient(180deg,#1C1C1C,#0A0A0A);display:flex;align-items:center;justify-content:center;
+  font-size:9px;letter-spacing:.08em;color:var(--w-38);text-transform:uppercase;}
+.who b{display:block;font-size:14.5px;font-weight:600;}
+.who small{display:block;font-size:12.5px;color:var(--w-56);}
+.tcard.empty{border-style:dashed;background:transparent;}
+
+/* flags for unconfirmed content */
+.flag{display:inline-block;border:1px dashed rgba(255,210,95,.45);background:rgba(255,210,95,.06);
+  color:rgba(255,225,150,.9);border-radius:8px;padding:2px 9px;font-size:.88em;}
+.flag-note{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,225,150,.75);}
+
+/* bio */
+.bio{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;}
+.bio-copy{display:flex;flex-direction:column;gap:16px;}
+.bio-copy h2{margin:4px 0 6px;}
+.bio-copy p{color:var(--w-70);font-size:1.04rem;}
+.bio-copy p strong{color:var(--w);font-weight:600;}
+.portrait{aspect-ratio:4/5;border-radius:var(--r-card);border:1px solid var(--line);
+  background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(255,255,255,.10),transparent 65%),
+             linear-gradient(180deg,#1A1A1A,#070707);
+  display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:20px;}
+
+/* price ladder */
+.ladder{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:stretch;}
+.stat{position:relative;text-align:center;border:1px solid var(--line);border-radius:var(--r-card);
+  background:var(--card-fill);padding:34px 22px 30px;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.stat::after{content:"";position:absolute;left:16%;right:16%;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);}
+.stat .when{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--w-56);}
+.stat b{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:3rem;font-weight:500;letter-spacing:-.04em;line-height:1;}
+.stat b small{font-size:.4em;letter-spacing:-.01em;color:var(--w-56);margin-left:2px;}
+.stat p{font-size:14px;color:var(--w-70);}
+.stat.later b{color:var(--w-56);}
+.stat.now{border-color:rgba(255,255,255,.32);
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.14),transparent 70%),var(--card-fill);}
+.stat.now b{font-size:3.8rem;}
+.stat.now .when{color:var(--w);}
+.stat.now .pill{margin-bottom:4px;}
+.ladder-foot{margin-top:28px;text-align:center;color:var(--w-70);font-size:1.02rem;}
+.ladder-foot b{color:var(--w);font-weight:600;}
+.ladder-cta{margin-top:36px;}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .2s ease;}
+.faq details[open]{border-color:var(--line-2);
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.06),transparent 70%),var(--card);}
+.faq summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:1.12rem;font-weight:500;letter-spacing:-.025em;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary .pm{width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);flex:none;position:relative;transition:transform .2s ease;}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--w-87);transform:translate(-50%,-50%);}
+.faq summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s ease;}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0deg);}
+.faq .ans{padding:0 24px 22px;color:var(--w-70);font-size:1rem;}
+
+/* final */
+.urg{border:1px solid var(--line);border-radius:var(--r-card);
+  background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(255,255,255,.11),transparent 66%),#090909;
+  padding:64px 44px 60px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;}
+.urg .lede{color:var(--w-70);font-size:1.1rem;max-width:52ch;}
+
+/* footer */
+footer{border-top:1px solid var(--line-soft);background:var(--panel);padding:44px 0 52px;}
+.foot-in{display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center;}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;font-size:13.5px;}
+.foot-links a{color:var(--w-70);text-decoration:none;}
+.foot-links a:hover{color:var(--w);}
+.disclaim{font-size:11.5px;line-height:1.7;color:var(--w-38);max-width:80ch;}
+
+/* a11y + responsive */
+:focus-visible{outline:2px solid rgba(255,255,255,.65);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
+@media (max-width:860px){
+  :root{--gutter:22px;}
+  section{padding-block:var(--sec-y-sm);}
+  .hero{padding-block:40px 64px;}
+  .bullets{grid-template-columns:minmax(0,1fr);}
+  .bul,.bul:nth-child(4),.bul:nth-child(5){grid-column:auto;}
+  .tgrid{grid-template-columns:minmax(0,1fr);}
+  .bio{grid-template-columns:minmax(0,1fr);gap:34px;}
+  .portrait{max-width:340px;width:100%;margin:0 auto;order:-1;}
+  .ladder{grid-template-columns:minmax(0,1fr);}
+  .urg{padding:44px 22px 46px;}
+  .clock div{min-width:66px;}
+  .nav-in{padding:14px var(--gutter);}
+  .nav .pill{padding:7px 12px;letter-spacing:.1em;font-size:10.5px;}
+  .nav .pill .lbl{display:none;}
+  .btn-lg{max-width:none;}
+}
+@media (max-width:380px){
+  .clock{gap:7px;}
+  .clock div{min-width:58px;}
+}
+
+/* ===== Cyber Monday additions ===== */
+.priceline{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap;}
+.priceline s{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:1.7rem;
+  letter-spacing:-.04em;color:var(--w-38);text-decoration-thickness:2px;}
+.priceline b{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:3.4rem;
+  font-weight:500;letter-spacing:-.04em;line-height:1;}
+.priceline b small{font-size:.4em;color:var(--w-56);letter-spacing:-.01em;margin-left:2px;}
+.priceline em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-87);
+  border:1px solid var(--line-2);border-radius:var(--r-pill);padding:6px 12px;}
+
+.proofs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.proofs .stat{padding:30px 18px 26px;gap:8px;}
+.proofs .stat b{font-size:2.7rem;}
+.proofs .stat .what{font-size:14.5px;color:var(--w-87);}
+.proofs .stat .who2{font-size:12.5px;color:var(--w-56);margin-top:4px;}
+
+.bonus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.bcard{border:1px solid var(--line);border-radius:var(--r-card);padding:30px 28px;display:flex;flex-direction:column;gap:12px;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.07),transparent 70%),var(--card);}
+.bcard .lbl{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-56);}
+.bcard p{color:var(--w-70);font-size:1rem;}
+
+.ladder.two{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);max-width:760px;margin:0 auto;}
+.stat.later b s{text-decoration-thickness:2px;}
+.incl{max-width:760px;margin:22px auto 0;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);
+  padding:24px 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;}
+.incl div{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--w-87);line-height:1.45;}
+.incl .tick{width:22px;height:22px;}
+
+@media (max-width:860px){
+  .proofs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .proofs .stat{padding:24px 12px 22px;}
+  .proofs .stat b{font-size:2.1rem;}
+  .bonus{grid-template-columns:minmax(0,1fr);}
+  .ladder.two{grid-template-columns:minmax(0,1fr);}
+  .ladder.two .stat.now{order:-1;}
+  .incl{grid-template-columns:minmax(0,1fr);padding:20px;}
+  .priceline b{font-size:2.8rem;}
+}
+@media (max-width:860px){
+  .strip{font-size:12px;padding:9px 16px;}
+  .hero{padding-block:22px 56px;}
+  .hero-in{gap:16px;}
+  .hero h1{font-size:clamp(2rem,9vw,2.6rem);}
+  .sub{font-size:1rem;line-height:1.55;}
+  .priceline{gap:10px;}
+  .priceline s{font-size:1.35rem;}
+  .priceline em{font-size:10.5px;padding:5px 10px;letter-spacing:.12em;}
+  .clock-label{margin-bottom:-8px;}
+  .clock b{font-size:1.5rem;}
+  .clock div{padding:9px 6px 8px;}
+  .stage{margin-top:6px;}
+  .sec-head{margin-bottom:32px;gap:14px;}
+  .bul{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:20px;}
+  .bul .tick{grid-row:span 2;margin-top:1px;}
+  .bul:hover{transform:none;}
+  .bcard{padding:24px 22px;}
+  .faq summary{padding:18px 18px;font-size:1.04rem;}
+  .faq .ans{padding:0 18px 18px;}
+  .foot-links a{display:inline-block;padding:12px 8px;}
+  .bio-copy p{font-size:1rem;}
+}
+
+/* sticky nav on desktop (overrides the body>* rule); on phones the bottom bar carries the countdown */
+body>.nav{position:sticky;top:0;}
+@media (max-width:860px){body>.nav{position:relative;}}
+/* keep glows from widening the page on phones */
+@supports (overflow:clip){html,body{overflow-x:clip;}}
+/* ===== Mobile: sticky buy bar ===== */
+.mbar{display:none;}
+@media (max-width:860px){
+  body>.mbar{position:fixed;z-index:70;}
+  .mbar{display:flex;left:0;right:0;bottom:0;align-items:center;gap:12px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(0,0,0,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease;}
+  .mbar.on{transform:none;}
+  .mbar .mtxt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;}
+  .mbar .mtxt b{font-size:14.5px;font-weight:600;white-space:nowrap;}
+  .mbar .mtxt small{font-size:12px;color:var(--w-56);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .mbar .btn{flex:none;width:auto;max-width:none;padding:14px 20px;font-size:1rem;}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));}
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- TOP STRIP -->
+<div class="strip">
+  <b>Cyber Monday: $97/mo for life.</b> Normally $297. Ends Fri Dec 4 at 11:59pm ET.
+</div>
+
+<!-- NAV (no links) -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="sales.io">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <g transform="rotate(-45 16 16)">
+          <path d="M23.5 10 A5.8 5.8 0 1 1 16 15.2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M8.5 22 A5.8 5.8 0 1 1 16 16.8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>
+      sales.io
+    </a>
+    <span class="pill livedot"><i></i><span class="lbl">Cyber Monday Ends In</span> <span class="tnum" data-mini>4d 0h</span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero glow" id="top">
+  <div class="orb" style="top:-140px;left:50%;transform:translateX(-50%)"></div>
+  <div class="shell hero-in">
+
+    <span class="pill">Cyber Monday</span>
+
+    <h1>Lock In The Sales.io Community For $97 A Month, For Life</h1>
+
+    <p class="sub">Coaching calls 6 days a week, call reviews, and coaching from Evan Brown, a <b>$60k/month closer coach</b>. Normally $297 a month. <b>Join this week and $97 is your price for as long as you stay.</b></p>
+
+    <div class="priceline">
+      <s>$297/mo</s>
+      <b>$97<small>/mo</small></b>
+      <em>Locked For Life</em>
+    </div>
+
+    <span class="clock-label">Cyber Monday price ends in</span>
+    <div class="clock" data-clock>
+      <div><b data-d>00</b><small>Days</small></div>
+      <div><b data-h>00</b><small>Hours</small></div>
+      <div><b data-m>00</b><small>Mins</small></div>
+      <div><b data-s>00</b><small>Secs</small></div>
+    </div>
+
+    <div class="cta-wrap">
+      <a class="btn btn-lg" data-cta data-main-cta href="https://buy.stripe.com/00w5kE1Gy86DeFJ4KHd7q2G" target="_top">Join Now <span aria-hidden="true">&#8599;</span></a>
+      <span class="cta-sub">$97/mo, cancel anytime. Cyber Monday bonuses included.</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROOF NUMBERS -->
+<section class="band glow">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="pill">Results</span>
+      <h2>What Sales.io Reps Are Doing Right Now</h2>
+    </div>
+    <div class="proofs">
+      <div class="stat">
+        <b>$400k</b>
+        <span class="what">In 27 days</span>
+        <span class="who2">Mino Lee</span>
+      </div>
+      <div class="stat">
+        <b>$42k</b>
+        <span class="what">Closer month</span>
+      </div>
+      <div class="stat">
+        <b>$230k</b>
+        <span class="what">Webinar day</span>
+      </div>
+      <div class="stat">
+        <b>$80k</b>
+        <span class="what">Cash collected in October</span>
+        <span class="who2">Will Smit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="glow">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="pill">What You Get</span>
+      <h2>Everything Inside The Sales.io Community</h2>
+      <p class="lede">One membership. Coaching almost every day of the week.</p>
+    </div>
+    <div class="bullets">
+      <div class="bul">
+        <span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>
+        <h3>Coaching Calls 6 Days A Week</h3>
+        <p>Live calls almost every day. Bring an objection, a deal or a number you're stuck on.</p>
+      </div>
+      <div class="bul">
+        <span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>
+        <h3>Call Reviews</h3>
+        <p>Submit your recordings and get told exactly where the deal was won or lost.</p>
+      </div>
+      <div class="bul">
+        <span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>
+        <h3>Coaching From Evan Brown</h3>
+        <p>Learn from a $60k/month closer coach who knows what top months take.</p>
+      </div>
+      <div class="bul">
+        <span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>
+        <h3>Trainings And Scripts</h3>
+        <p>The Sales.io trainings and scripts, on demand, ready for your next call.</p>
+      </div>
+      <div class="bul">
+        <span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>
+        <h3>The Full Community</h3>
+        <p>Ask, share wins and get answers from reps doing the work right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEET EVAN -->
+<section class="band glow">
+  <div class="shell">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="pill">Your Coach</span>
+      <h2>Get Coached By Evan Brown</h2>
+      <p class="lede">Evan is a $60k/month closer coach. Inside the community he coaches on real calls and real numbers, so you know what to change on your very next call.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section class="glow">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="pill">Cyber Monday Bonuses</span>
+      <h2>Join This Week And Get These Free</h2>
+      <p class="lede">Only for members who join before Fri Dec 4 at 11:59pm ET.</p>
+    </div>
+    <div class="bonus">
+      <div class="bcard">
+        <span class="lbl">Bonus 1</span>
+        <h3>Relentless "Cooler, Closer, Cleaner" Training</h3>
+      </div>
+      <div class="bcard">
+        <span class="lbl">Bonus 2</span>
+        <h3>Objection Handling Script Pack</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="band glow" id="price">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="pill">Cyber Monday Price</span>
+      <h2>$97 A Month, Locked For Life</h2>
+      <p class="lede">After Friday the community goes back to $297 a month. Join now and you keep $97 for as long as you stay.</p>
+    </div>
+    <div class="ladder two">
+      <div class="stat later">
+        <span class="when">Normally</span>
+        <b><s>$297</s><small>/mo</small></b>
+        <p>From Sat Dec 5</p>
+      </div>
+      <div class="stat now">
+        <span class="pill livedot"><i></i>Cyber Monday</span>
+        <b>$97<small>/mo</small></b>
+        <p>Locked for life.<br>Ends Fri Dec 4, 11:59pm ET</p>
+      </div>
+    </div>
+    <div class="incl">
+      <div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Coaching calls 6 days a week</div>
+      <div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Call reviews</div>
+      <div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Coaching from Evan Brown</div>
+      <div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Trainings, scripts and the full community</div>
+      <div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Bonus: "Cooler, Closer, Cleaner" training</div>
+      <div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Bonus: objection handling script pack</div>
+    </div>
+    <div class="cta-wrap ladder-cta" data-watch>
+      <a class="btn btn-lg" data-cta href="https://buy.stripe.com/00w5kE1Gy86DeFJ4KHd7q2G" target="_top">Join Now <span aria-hidden="true">&#8599;</span></a>
+      <span class="cta-sub">Cancel anytime. No contracts.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="shell">
+    <div class="sec-head">
+      <span class="pill">FAQ</span>
+      <h2>Questions Before You Join</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is $97 Really Locked For Life?<span class="pm"></span></summary>
+        <div class="ans">Yes. As long as your membership stays active, your price stays $97 a month, even after it goes back to $297.</div>
+      </details>
+      <details>
+        <summary>When Does The Cyber Monday Price End?<span class="pm"></span></summary>
+        <div class="ans">Friday, December 4 at 11:59pm ET. After that the community is $297 a month.</div>
+      </details>
+      <details>
+        <summary>Can I Cancel?<span class="pm"></span></summary>
+        <div class="ans">Anytime, from your account. No contracts. If you cancel and rejoin later, you pay the price at that time.</div>
+      </details>
+      <details>
+        <summary>When Are The Coaching Calls?<span class="pm"></span></summary>
+        <div class="ans">Six days a week, live. You'll see the full schedule inside as soon as you join.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="shell">
+    <div class="urg glow">
+      <span class="pill livedot"><i></i>Cyber Monday</span>
+      <h2>$97 For Life Ends Friday At Midnight</h2>
+      <p class="lede">After that it's $297 a month. Join now and $97 is your price for as long as you stay, bonuses included.</p>
+      <div class="clock" data-clock>
+        <div><b data-d>00</b><small>Days</small></div>
+        <div><b data-h>00</b><small>Hours</small></div>
+        <div><b data-m>00</b><small>Mins</small></div>
+        <div><b data-s>00</b><small>Secs</small></div>
+      </div>
+      <div class="cta-wrap" style="width:100%" data-watch>
+        <a class="btn btn-lg" data-cta href="https://buy.stripe.com/00w5kE1Gy86DeFJ4KHd7q2G" target="_top">Join Now <span aria-hidden="true">&#8599;</span></a>
+        <span class="cta-sub">Cancel anytime. Your invite arrives right after checkout.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="shell foot-in">
+    <a class="brand" href="#top" aria-label="sales.io">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <g transform="rotate(-45 16 16)">
+          <path d="M23.5 10 A5.8 5.8 0 1 1 16 15.2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M8.5 22 A5.8 5.8 0 1 1 16 16.8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>
+      sales.io
+    </a>
+    <div class="foot-links">
+      <a href="/terms">Terms</a><a href="/privacy">Privacy</a>
+    </div>
+    <p class="disclaim">Earnings disclaimer: results shown are not typical and are not a guarantee of income. Your results depend on your effort, experience and market. Sales.io does not guarantee job placement, earnings, or results of any kind. This site is not part of, or endorsed by, Meta, Skool, or any social platform.</p>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY BAR (phones only) -->
+<div class="mbar" data-mbar>
+  <div class="mtxt"><b>$97/mo for life</b><small>Ends in <span data-mini2>4d 0h</span></small></div>
+  <a class="btn" data-cta href="https://buy.stripe.com/00w5kE1Gy86DeFJ4KHd7q2G" target="_top">Join Now <span aria-hidden="true">&#8599;</span></a>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+var DEADLINE = new Date("2026-12-04T23:59:00-05:00").getTime(); // real deadline, never resets
+
+function pad(n){ return String(Math.max(0,n)).padStart(2,"0"); }
+function tick(){
+  var s = Math.max(0, Math.floor((DEADLINE - Date.now())/1000));
+  var d = Math.floor(s/86400), h = Math.floor(s/3600)%24, m = Math.floor(s/60)%60, sec = s%60;
+  document.querySelectorAll("[data-clock]").forEach(function(c){
+    c.querySelector("[data-d]").textContent = pad(d);
+    c.querySelector("[data-h]").textContent = pad(h);
+    c.querySelector("[data-m]").textContent = pad(m);
+    c.querySelector("[data-s]").textContent = pad(sec);
+  });
+  var mini = document.querySelector("[data-mini]");
+  var txt = d > 0 ? d + "d " + h + "h" : h + "h " + m + "m";
+  if(mini) mini.textContent = txt;
+  var mini2 = document.querySelector("[data-mini2]");
+  if(mini2) mini2.textContent = d > 0 ? d + "d " + h + "h " + m + "m" : h + "h " + m + "m " + sec + "s";
+}
+tick(); setInterval(tick, 1000);
+
+/* carry UTM + other query params through to checkout */
+(function(){
+  var q = window.location.search;
+  if(!q) return;
+  document.querySelectorAll("[data-cta]").forEach(function(a){
+    var href = a.getAttribute("href");
+    a.setAttribute("href", href + (href.indexOf("?") > -1 ? "&" + q.slice(1) : q));
+  });
+})();
+
+/* mobile sticky bar: show once the main button scrolls away, hide when another buy button is on screen */
+(function(){
+  var bar = document.querySelector("[data-mbar]");
+  if(!bar || !("IntersectionObserver" in window)) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    var past = bar.hasAttribute("data-always") || document.querySelector("[data-main-cta]").getBoundingClientRect().bottom < 0;
+    bar.classList.toggle("on", past && seen.size === 0);
+  });
+  document.querySelectorAll("[data-watch]").forEach(function(el){ io.observe(el); });
+  window.addEventListener("scroll", function(){
+    var past = bar.hasAttribute("data-always") || document.querySelector("[data-main-cta]").getBoundingClientRect().bottom < 0;
+    bar.classList.toggle("on", past && seen.size === 0);
+  }, {passive:true});
+})();
+</script>
+
+</body>
+</html>
