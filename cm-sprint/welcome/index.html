@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're in. - Sales.io</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+:root{
+  --black:#000000; --card:#0B0B0B;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.07);
+  --w:#FFFFFF; --w-87:rgba(255,255,255,.87); --w-70:rgba(255,255,255,.70);
+  --w-56:rgba(255,255,255,.56);
+  --pos:#6DCF6D;
+  --f-display:"Inter Display","Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --f-body:"Satoshi","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --f-display-vf:'opsz' 32;
+  --shell:640px; --gutter:60px;
+  --r-card:20px;
+  --hero-glow:radial-gradient(ellipse 60% 100% at 50% 0%,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,transparent 72%);
+}
+*{box-sizing:border-box;}
+html,body{min-height:100%;}
+body{margin:0;background:var(--black);color:var(--w);font-family:var(--f-body);
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+h1{margin:0;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-weight:500;letter-spacing:-.04em;line-height:1.1;text-wrap:balance;}
+p{margin:0;}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:128px 128px;}
+.page{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:28px var(--gutter) 48px;text-align:center;}
+.page::before{content:"";position:absolute;inset:-80px -20% auto;height:520px;z-index:-1;pointer-events:none;background:var(--hero-glow);}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px;
+  font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:1.35rem;font-weight:500;letter-spacing:-.04em;color:var(--w);}
+.brand svg{width:26px;height:26px;flex:none;}
+.card{width:100%;max-width:var(--shell);border:1px solid var(--line-2);border-radius:var(--r-card);
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.12),transparent 70%),#0E0E0E;
+  padding:48px 40px 44px;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.tick{width:44px;height:44px;border-radius:50%;background:rgba(109,207,109,.12);
+  border:1px solid rgba(109,207,109,.38);display:flex;align-items:center;justify-content:center;color:var(--pos);}
+.tick svg{width:20px;height:20px;}
+h1{font-size:clamp(2.4rem,6vw,3.2rem);}
+.card p{font-size:1.05rem;color:var(--w-70);max-width:42ch;}
+.card a{color:var(--w);text-underline-offset:3px;}
+.card a:hover{color:var(--w-87);}
+:focus-visible{outline:2px solid rgba(255,255,255,.65);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+@media (max-width:860px){
+  :root{--gutter:20px;}
+  .page{padding:32px var(--gutter);}
+  .brand{margin-bottom:22px;font-size:1.2rem;}
+  .card{padding:36px 22px 32px;gap:14px;}
+  .card p{font-size:1rem;}
+}
+@supports (overflow:clip){html,body{overflow-x:clip;}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<main class="page">
+  <div class="brand" aria-label="sales.io">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-45 16 16)">
+      <path d="M23.5 10 A5.8 5.8 0 1 1 16 15.2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M8.5 22 A5.8 5.8 0 1 1 16 16.8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    </g></svg>
+    sales.io
+  </div>
+  <div class="card">
+    <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>
+    <h1>You're in.</h1>
+    <p>Your onboarding email is on its way and should land in your inbox shortly. If you have any questions, reach out to <a href="mailto:admin@sales.io">admin@sales.io</a>.</p>
+  </div>
+</main>
+</body>
+</html>
