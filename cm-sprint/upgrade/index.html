@@ -62,16 +62,16 @@ body>*:not(.noise){position:relative;z-index:2;}
   font-size:1.35rem;font-weight:500;letter-spacing:-.04em;color:var(--w);}
 .brand .logo{display:block;height:28px;width:auto;}
 
-.hero{padding:40px 0 70px;text-align:center;position:relative;isolation:isolate;}
+.hero{padding:28px 0 36px;text-align:center;position:relative;isolation:isolate;}
 .hero::before{content:"";position:absolute;inset:-60px -20% auto;height:520px;z-index:-1;pointer-events:none;background:var(--hero-glow);}
-.hero-in{display:flex;flex-direction:column;align-items:center;gap:22px;}
+.hero-in{display:flex;flex-direction:column;align-items:center;gap:14px;}
 .done{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--w-87);
   border:1px solid rgba(109,207,109,.35);background:rgba(109,207,109,.07);border-radius:var(--r-pill);padding:7px 15px 7px 9px;}
 .done .tick{width:20px;height:20px;border-radius:50%;background:rgba(109,207,109,.16);display:flex;align-items:center;justify-content:center;color:var(--pos);}
 .done .tick svg{width:11px;height:11px;}
 .wait{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--w-56);}
-h1{font-size:clamp(2.3rem,5.6vw,3.4rem);max-width:17ch;}
-.lede{font-size:1.15rem;color:var(--w-70);max-width:52ch;}
+h1{font-size:clamp(2.15rem,5.2vw,3.15rem);max-width:18ch;}
+.lede{font-size:1.05rem;color:var(--w-70);max-width:46ch;}
 .lede b{color:var(--w);font-weight:600;}
 
 /* offer card */
@@ -105,8 +105,8 @@ h1{font-size:clamp(2.3rem,5.6vw,3.4rem);max-width:17ch;}
 .no:hover{color:var(--w-87);}
 
 /* compare */
-.compare{padding:80px 0 100px;background:var(--panel);border-top:1px solid var(--line-soft);}
-.compare h2{font-size:clamp(1.8rem,4vw,2.4rem);text-align:center;margin-bottom:34px;}
+.compare{padding:56px 0 64px;background:var(--panel);border-top:1px solid var(--line-soft);}
+.compare h2{font-size:clamp(1.7rem,4vw,2.2rem);text-align:center;margin-bottom:22px;}
 .tbl{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--card);}
 .tr{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line-soft);}
 .tr:first-child{border-top:0;}
@@ -145,18 +145,48 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
 .scar span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--w-87);
   border:1px solid var(--line-2);border-radius:var(--r-pill);padding:7px 14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
-.step{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);padding:24px 22px;display:flex;flex-direction:column;gap:10px;}
+.step{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);padding:18px 18px;display:flex;flex-direction:column;gap:6px;}
 .step .n{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:1rem;color:var(--w-56);letter-spacing:-.02em;}
-.step h3{font-size:1.2rem;letter-spacing:-.03em;}
-.step p{font-size:14.5px;color:var(--w-70);line-height:1.5;}
-.proofs{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
-.proofs div{position:relative;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--card-fill);padding:20px 10px 18px;}
-.proofs div::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);}
-.proofs b{display:block;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);font-size:1.9rem;font-weight:500;letter-spacing:-.04em;line-height:1.05;}
-.proofs small{display:block;font-size:12.5px;color:var(--w-56);margin-top:6px;line-height:1.35;}
+.step h3{font-size:1.12rem;letter-spacing:-.03em;}
+.step p{font-size:14.5px;color:var(--w-70);line-height:1.45;}
+
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:28px;}
+.sec-head .lede{max-width:48ch;}
+.band{background:var(--panel);border-block:1px solid var(--line-soft);padding:48px 0;}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-87);
+  border:1px solid var(--line-2);border-radius:var(--r-pill);padding:7px 14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));}
+
+.stat{position:relative;text-align:center;border:1px solid var(--line);border-radius:var(--r-card);
+  background:var(--card-fill);padding:34px 22px 30px;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.stat::after{content:"";position:absolute;left:16%;right:16%;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);}
+.stat b{font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:3rem;font-weight:500;letter-spacing:-.04em;line-height:1;}
+.proofs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.proofs .stat{padding:30px 18px 26px;gap:8px;}
+.proofs .stat b{font-size:2.7rem;}
+.proofs .stat .what{font-size:14.5px;color:var(--w-87);}
+.proofs .stat .who2{font-size:12.5px;color:var(--w-56);margin-top:4px;}
+
+.buy{padding:8px 0 48px;}
+.bot{padding:8px 0 28px;}
+.plate{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto;}
+.plate-col{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);padding:22px 22px 18px;text-align:left;}
+.plate-col.after{border-color:rgba(255,255,255,.28);
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.1),transparent 70%),var(--card);}
+.plate-col .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-56);margin-bottom:12px;}
+.plate-col.after .lbl{color:var(--w);}
+.plate-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.plate-col li{font-size:15.5px;line-height:1.35;color:var(--w-87);}
+.bot-close{margin:18px auto 0;text-align:center;color:var(--w);font-weight:600;max-width:36ch;}
 @media (max-width:860px){
   .steps{grid-template-columns:minmax(0,1fr);}
-  .proofs{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .proofs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .proofs .stat{padding:24px 12px 22px;}
+  .proofs .stat b{font-size:2.1rem;}
+  .plate{grid-template-columns:minmax(0,1fr);}
+  .band{padding:40px 0;}
+  .bot{padding:4px 0 28px;}
   .prog{padding:10px 16px 12px;}
   .prog-txt{font-size:12px;}
   .nav-in{padding:12px var(--gutter);}
@@ -220,14 +250,57 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
   <div class="shell hero-in">
     <span class="done"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>You're in. $97/mo is locked for life.</span>
     <span class="wait">Before You Go</span>
-    <h1>Want JJ In Your Corner 1:1 For The Next 4 Weeks?</h1>
-    <p class="lede">You just joined 2,253+ reps. Now get me reviewing your calls and fixing your close, so you're the next closer doing $40K+ a month.</p>
+    <h1>10 Closers Hit $40K+ A Month. Your Calls Are Next.</h1>
+    <p class="lede">You just joined 2,253+ reps trained. For 4 weeks I review your calls and fix the close, so you can be the next one.</p>
 
     <div class="scar">
       <span>Only 10 spots</span>
       <span>Ends Fri Dec 4</span>
     </div>
+  </div>
+</section>
 
+<section class="bot">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="pill">JJ's Grok Bot</span>
+      <h2>What Your Bot Takes Off Your Plate</h2>
+      <p class="lede">Included in this offer. We set it up. It replaces the busywork between calls.</p>
+    </div>
+    <div class="plate">
+      <div class="plate-col">
+        <span class="lbl">You used to do this</span>
+        <ul>
+          <li>Follow-up texts and DMs</li>
+          <li>Lead follow-up</li>
+          <li>Call recaps and notes</li>
+          <li>CRM updates</li>
+          <li>Reminders</li>
+          <li>Scheduling</li>
+          <li>Tracking your numbers</li>
+          <li>The rest of the admin</li>
+        </ul>
+      </div>
+      <div class="plate-col after">
+        <span class="lbl">The bot does it</span>
+        <ul>
+          <li>Sends the follow-up</li>
+          <li>Keeps the lead moving</li>
+          <li>Writes the recap and notes</li>
+          <li>Updates the CRM</li>
+          <li>Sets the reminders</li>
+          <li>Books the next call</li>
+          <li>Tracks the numbers</li>
+          <li>Covers the work between calls</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bot-close">You get on calls and close. The bot does the rest.</p>
+  </div>
+</section>
+
+<section class="buy">
+  <div class="shell hero-in">
     <div class="offer">
       <div class="offer-top">
         <div>
@@ -237,17 +310,48 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
         <div class="price"><b>$3,500</b><small>One-time payment</small></div>
       </div>
       <ul>
-        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>4 weeks of 1:1 coaching<small>Your calls, your numbers, your next move</small></span></li>
-        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>The annual group coaching program<small>12 months of group coaching</small></span></li>
-        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>Done-for-you GrokBot (Core build)<small>Your AI sales team, built by our team. You connect your tools with our step-by-step guide. The GrokBot subscription itself is billed separately by x.ai.</small></span></li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>4 weeks of 1:1 coaching<small>Your calls. Your close.</small></span></li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>A year of group coaching<small>12 months in the room.</small></span></li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>JJ's Grok Bot, set up for you<small>Follow-up, notes, CRM, reminders, scheduling, and your numbers. The GrokBot subscription is billed separately by x.ai.</small></span></li>
       </ul>
-      <div class="math">GrokBot Core on its own is $3,500 this week. <b>Here you get it plus 4 weeks of 1:1 and a year of group coaching, for the same $3,500.</b> No application, no sales call. When the 10 spots are gone, this offer closes.</div>
+      <div class="math">GrokBot Core is $3,500 this week on its own. <b>Here you get the setup, 4 weeks of 1:1, and a year of group coaching for the same $3,500.</b> 10 spots. No application.</div>
     </div>
-
     <div class="cta">
       <a class="btn" data-accept data-main-cta data-watch href="https://buy.stripe.com/6oU5kE4SKcmT9lp90Xd7q2H" target="_top">Yes, Coach Me 1:1 <span aria-hidden="true">&#8599;</span></a>
       <span class="cta-sub">Secure checkout by Stripe. Card, bank, Cash App Pay or Klarna.</span>
       <a class="no" data-decline href="/cm-sprint/welcome/">No thanks, I'll stick with the community</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="pill">Results</span>
+      <h2>What Sales.io Reps Are Doing Right Now</h2>
+      <p class="lede"><b>2,253+ sales reps trained.</b> Here is where the top closers in the community are landing every month.</p>
+    </div>
+    <div class="proofs">
+      <div class="stat">
+        <b>$40k+</b>
+        <span class="what">10 closers</span>
+        <span class="who2">Per month</span>
+      </div>
+      <div class="stat">
+        <b>$30k+</b>
+        <span class="what">20 closers</span>
+        <span class="who2">Per month</span>
+      </div>
+      <div class="stat">
+        <b>$20k+</b>
+        <span class="what">25 closers</span>
+        <span class="who2">Per month</span>
+      </div>
+      <div class="stat">
+        <b>$10k+</b>
+        <span class="what">40+ closers</span>
+        <span class="who2">Per month</span>
+      </div>
     </div>
   </div>
 </section>
@@ -259,25 +363,18 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
       <div class="step">
         <span class="n">01</span>
         <h3>Book Your Kickoff</h3>
-        <p>Right after checkout you book your first 1:1 and fill in your GrokBot intake so we can start building.</p>
+        <p>Book the first 1:1 and send the bot intake.</p>
       </div>
       <div class="step">
         <span class="n">02</span>
-        <h3>Work 1:1 For 4 Weeks</h3>
-        <p>Bring your real calls and numbers and get coached 1:1 for 4 weeks.</p>
+        <h3>4 Weeks, 1:1</h3>
+        <p>Bring your real calls. I fix the close.</p>
       </div>
       <div class="step">
         <span class="n">03</span>
-        <h3>Keep Going All Year</h3>
-        <p>The annual group coaching program keeps you sharp for the next 12 months.</p>
+        <h3>Stay All Year</h3>
+        <p>Group coaching for the next 12 months.</p>
       </div>
-    </div>
-
-    <div class="proofs">
-      <div><b>$400k</b><small>In 27 days<br>Mino Lee</small></div>
-      <div><b>$42k</b><small>Closer month</small></div>
-      <div><b>$230k</b><small>Webinar day</small></div>
-      <div><b>$80k</b><small>Cash collected in October<br>Will Smit</small></div>
     </div>
   </div>
 </section>
