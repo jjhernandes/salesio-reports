@@ -22,8 +22,7 @@ Required setup in Stripe:
 2. $3,500 payment link > After payment > your confirmation or onboarding page
 
 ## Still to set before launch
-- Upsell "No thanks" link: points to the placeholder `/community/welcome`.
-  Search `data-decline` in upgrade/index.html and replace the href.
+- Upsell "No thanks" link: `/cm-sprint/welcome/`.
 - Tracking: add the Meta pixel / GHL code where the HTML comments say
   "Meta pixel + GHL tracking go here".
 - Countdown deadline: `DEADLINE` near the bottom of index.html (2026-12-04 23:59 ET). It never resets.
