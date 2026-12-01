@@ -168,25 +168,35 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
 .proofs .stat .what{font-size:14.5px;color:var(--w-87);}
 .proofs .stat .who2{font-size:12.5px;color:var(--w-56);margin-top:4px;}
 
-.buy{padding:8px 0 48px;}
-.bot{padding:8px 0 28px;}
-.plate{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto;}
-.plate-col{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);padding:22px 22px 18px;text-align:left;}
-.plate-col.after{border-color:rgba(255,255,255,.28);
-  background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.1),transparent 70%),var(--card);}
-.plate-col .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-56);margin-bottom:12px;}
-.plate-col.after .lbl{color:var(--w);}
-.plate-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
-.plate-col li{font-size:15.5px;line-height:1.35;color:var(--w-87);}
-.bot-close{margin:18px auto 0;text-align:center;color:var(--w);font-weight:600;max-width:36ch;}
+.stack{padding:4px 0 8px;}
+.stack-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+.stack-item{border:1px solid var(--line);border-radius:16px;background:#0E0E0E;padding:16px 18px 14px;text-align:left;}
+.stack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
+.stack-item h3{font-size:1.15rem;letter-spacing:-.03em;}
+.worth{flex:none;margin-top:1px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#000;background:var(--btn-fill);
+  border-radius:100px;padding:6px 11px;white-space:nowrap;}
+.stack-item .line{margin-top:6px;color:var(--w-70);font-size:15px;line-height:1.4;}
+.replaces{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
+.replaces li{font-size:13px;color:var(--w-87);border:1px solid var(--line);border-radius:100px;padding:5px 10px;}
+.forever{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--w);}
+.deal{max-width:720px;margin:14px auto 0;border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:22px 18px 18px;text-align:center;
+  background:radial-gradient(ellipse 90% 80% at 50% 0%,rgba(255,255,255,.12),transparent 68%),#0E0E0E;}
+.deal .total{font-size:16px;color:var(--w-56);}
+.deal .total b{color:var(--w-70);font-weight:600;text-decoration:line-through;text-decoration-thickness:2px;}
+.deal .today{margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w-56);}
+.deal .today b{display:block;margin-top:4px;font-family:var(--f-display);font-variation-settings:var(--f-display-vf);
+  font-size:3.4rem;font-weight:500;letter-spacing:-.04em;text-transform:none;color:var(--w);line-height:1;}
+.deal .once{margin-top:6px;font-size:13px;color:var(--w-56);}
+.deal .cta{margin-top:16px;}
 @media (max-width:860px){
   .steps{grid-template-columns:minmax(0,1fr);}
   .proofs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .proofs .stat{padding:24px 12px 22px;}
   .proofs .stat b{font-size:2.1rem;}
-  .plate{grid-template-columns:minmax(0,1fr);}
   .band{padding:40px 0;}
-  .bot{padding:4px 0 28px;}
+  .stack-top{gap:10px;}
+  .worth{font-size:11.5px;padding:5px 9px;}
+  .deal .today b{font-size:2.7rem;}
   .prog{padding:10px 16px 12px;}
   .prog-txt{font-size:12px;}
   .nav-in{padding:12px var(--gutter);}
@@ -231,6 +241,15 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
 </style>
 </head>
 <body>
+<script>
+/* VALUE STACK PLACEHOLDERS. JJ to confirm. Edit only this object. */
+var WORTH = {
+  coaching: 5000,
+  reviews: 2000,
+  ai: 3000,
+  group: 4000
+};
+</script>
 <div class="noise"></div>
 
 <div class="prog">
@@ -260,66 +279,57 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
   </div>
 </section>
 
-<section class="bot">
+<section class="stack">
   <div class="shell">
-    <div class="sec-head">
-      <span class="pill">JJ's Grok Bot</span>
-      <h2>What Your Bot Takes Off Your Plate</h2>
-      <p class="lede">Included in this offer. We set it up. It replaces the busywork between calls.</p>
-    </div>
-    <div class="plate">
-      <div class="plate-col">
-        <span class="lbl">You used to do this</span>
-        <ul>
+    <div class="stack-list">
+      <article class="stack-item">
+        <div class="stack-top">
+          <h3>4 Weeks Of 1:1 With JJ</h3>
+          <span class="worth" data-worth="coaching">Worth $5,000</span>
+        </div>
+        <p class="line">Your calls reviewed. Your close fixed.</p>
+      </article>
+      <article class="stack-item">
+        <div class="stack-top">
+          <h3>Weekly Call Reviews</h3>
+          <span class="worth" data-worth="reviews">Worth $2,000</span>
+        </div>
+        <p class="line">Every week I break down your calls and show the fix.</p>
+      </article>
+      <article class="stack-item">
+        <div class="stack-top">
+          <h3>Replace The Busywork With AI</h3>
+          <span class="worth" data-worth="ai">Worth $3,000</span>
+        </div>
+        <p class="line">A done-for-you build by James, our backend lead. He builds it for you so you never have to worry about follow-up again.</p>
+        <ul class="replaces">
           <li>Follow-up texts and DMs</li>
           <li>Lead follow-up</li>
           <li>Call recaps and notes</li>
           <li>CRM updates</li>
           <li>Reminders</li>
-          <li>Scheduling</li>
+          <li>Booking the next call</li>
           <li>Tracking your numbers</li>
-          <li>The rest of the admin</li>
         </ul>
-      </div>
-      <div class="plate-col after">
-        <span class="lbl">The bot does it</span>
-        <ul>
-          <li>Sends the follow-up</li>
-          <li>Keeps the lead moving</li>
-          <li>Writes the recap and notes</li>
-          <li>Updates the CRM</li>
-          <li>Sets the reminders</li>
-          <li>Books the next call</li>
-          <li>Tracks the numbers</li>
-          <li>Covers the work between calls</li>
-        </ul>
-      </div>
-    </div>
-    <p class="bot-close">You get on calls and close. The bot does the rest.</p>
-  </div>
-</section>
-
-<section class="buy">
-  <div class="shell hero-in">
-    <div class="offer">
-      <div class="offer-top">
-        <div>
-          <div class="lbl">Sales.io Program</div>
-          <h2>1:1 Coaching, A Year Of Group Coaching + GrokBot</h2>
+        <p class="forever">Replaced. Forever.</p>
+      </article>
+      <article class="stack-item">
+        <div class="stack-top">
+          <h3>A Year Of Group Coaching</h3>
+          <span class="worth" data-worth="group">Worth $4,000</span>
         </div>
-        <div class="price"><b>$3,500</b><small>One-time payment</small></div>
-      </div>
-      <ul>
-        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>4 weeks of 1:1 coaching<small>Your calls. Your close.</small></span></li>
-        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>A year of group coaching<small>12 months in the room.</small></span></li>
-        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>JJ's Grok Bot, set up for you<small>Follow-up, notes, CRM, reminders, scheduling, and your numbers. The GrokBot subscription is billed separately by x.ai.</small></span></li>
-      </ul>
-      <div class="math">GrokBot Core is $3,500 this week on its own. <b>Here you get the setup, 4 weeks of 1:1, and a year of group coaching for the same $3,500.</b> 10 spots. No application.</div>
+        <p class="line">12 months in the room after your 4 weeks.</p>
+      </article>
     </div>
-    <div class="cta">
-      <a class="btn" data-accept data-main-cta data-watch href="https://buy.stripe.com/6oU5kE4SKcmT9lp90Xd7q2H" target="_top">Yes, Coach Me 1:1 <span aria-hidden="true">&#8599;</span></a>
-      <span class="cta-sub">Secure checkout by Stripe. Card, bank, Cash App Pay or Klarna.</span>
-      <a class="no" data-decline href="/cm-sprint/welcome/">No thanks, I'll stick with the community</a>
+    <div class="deal">
+      <p class="total">Total value: <b data-total>$14,000</b></p>
+      <p class="today">Today: <b>$3,500</b></p>
+      <p class="once">One-time.</p>
+      <div class="cta">
+        <a class="btn" data-accept data-main-cta data-watch href="https://buy.stripe.com/6oU5kE4SKcmT9lp90Xd7q2H" target="_top">Yes, Coach Me 1:1 <span aria-hidden="true">&#8599;</span></a>
+        <span class="cta-sub">Secure checkout by Stripe. Card, bank, Cash App Pay or Klarna.</span>
+        <a class="no" data-decline href="/cm-sprint/welcome/">No thanks, I'll stick with the community</a>
+      </div>
     </div>
   </div>
 </section>
@@ -356,29 +366,6 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
   </div>
 </section>
 
-<section class="compare">
-  <div class="shell">
-    <h2>How It Works</h2>
-    <div class="steps">
-      <div class="step">
-        <span class="n">01</span>
-        <h3>Book Your Kickoff</h3>
-        <p>Book the first 1:1 and send the bot intake.</p>
-      </div>
-      <div class="step">
-        <span class="n">02</span>
-        <h3>4 Weeks, 1:1</h3>
-        <p>Bring your real calls. I fix the close.</p>
-      </div>
-      <div class="step">
-        <span class="n">03</span>
-        <h3>Stay All Year</h3>
-        <p>Group coaching for the next 12 months.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="shell">
     <div class="foot-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
@@ -392,6 +379,16 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
   <a class="btn" data-accept href="https://buy.stripe.com/6oU5kE4SKcmT9lp90Xd7q2H" target="_top">Yes, Coach Me 1:1 <span aria-hidden="true">&#8599;</span></a>
 </div>
 <script>
+(function(){
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+  document.querySelectorAll("[data-worth]").forEach(function(el){
+    el.textContent = "Worth " + money(WORTH[el.getAttribute("data-worth")]);
+  });
+  var total = 0;
+  Object.keys(WORTH).forEach(function(k){ total += WORTH[k]; });
+  var t = document.querySelector("[data-total]");
+  if(t) t.textContent = money(total);
+})();
 /* mobile sticky bar: show once the main button scrolls away, hide when another buy button is on screen */
 (function(){
   var bar = document.querySelector("[data-mbar]");
