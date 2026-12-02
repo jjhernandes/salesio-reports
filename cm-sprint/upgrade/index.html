@@ -194,6 +194,17 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
 .confirm h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:8px;}
 .confirm p{color:var(--w-70);margin-bottom:16px;}
 .confirm a{color:var(--w);}
+.charge-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));}
+.charge-modal[hidden]{display:none;}
+.charge-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);}
+.charge-dialog{position:relative;width:min(440px,100%);max-height:calc(100vh - 40px);overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px 22px 20px;text-align:center;background:radial-gradient(ellipse 90% 80% at 50% 0%,rgba(255,255,255,.12),transparent 68%),#0E0E0E;}
+.charge-dialog h2{font-size:clamp(1.6rem,5vw,2rem);margin-bottom:8px;}
+.charge-dialog p{color:var(--w-70);margin-bottom:18px;}
+.charge-dialog .btn{width:100%;}
+.charge-dialog .btn:disabled{opacity:.55;cursor:progress;}
+.charge-cancel{display:inline-block;margin-top:12px;background:none;border:0;padding:12px 8px;color:var(--w-56);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.charge-cancel:hover{color:var(--w-87);}
+body.modal-open{overflow:hidden;}
 @media (max-width:860px){
   .steps{grid-template-columns:minmax(0,1fr);}
   .proofs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
@@ -383,6 +394,16 @@ var WORTH = {
     <p class="disclaim">Earnings disclaimer: results shown are not typical and are not a guarantee of income. Your results depend on your effort, experience and market. Sales.io does not guarantee earnings or results of any kind. GrokBot is a product of x.ai; Sales.io is not affiliated with or endorsed by x.ai.</p>
   </div>
 </footer>
+
+<div class="charge-modal" data-charge-modal hidden>
+  <div class="charge-backdrop" data-charge-cancel></div>
+  <div class="charge-dialog" role="dialog" aria-modal="true" aria-labelledby="charge-title" aria-describedby="charge-desc">
+    <h2 id="charge-title">Confirm your upgrade</h2>
+    <p id="charge-desc">We'll charge $3,500 to the card you just used.</p>
+    <button type="button" class="btn" data-charge-go>Yes, charge my card</button>
+    <button type="button" class="charge-cancel" data-charge-cancel>Cancel</button>
+  </div>
+</div>
 
 <!-- MOBILE STICKY BAR (phones only) -->
 <div class="mbar" data-mbar data-always>
