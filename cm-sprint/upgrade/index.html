@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One More Step - Sales.io</title>
 <meta name="robots" content="noindex">
+<meta name="cm-api-base" content="https://salesio-cm-api.vercel.app">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -188,6 +189,11 @@ footer{border-top:1px solid var(--line-soft);padding:30px 0 40px;text-align:cent
   font-size:3.4rem;font-weight:500;letter-spacing:-.04em;text-transform:none;color:var(--w);line-height:1;}
 .deal .once{margin-top:6px;font-size:13px;color:var(--w-56);}
 .deal .cta{margin-top:16px;}
+.confirm{max-width:720px;margin:14px auto 0;border:1px solid rgba(109,207,109,.35);border-radius:20px;padding:28px 22px;text-align:center;background:rgba(109,207,109,.07);}
+.confirm[hidden]{display:none;}
+.confirm h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:8px;}
+.confirm p{color:var(--w-70);margin-bottom:16px;}
+.confirm a{color:var(--w);}
 @media (max-width:860px){
   .steps{grid-template-columns:minmax(0,1fr);}
   .proofs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
@@ -331,6 +337,11 @@ var WORTH = {
         <a class="no" data-decline href="/cm-sprint/welcome/">No thanks, I'll stick with the community</a>
       </div>
     </div>
+    <div class="confirm" data-confirm hidden>
+      <h2>You're in.</h2>
+      <p>The $3,500 Sales.io Program is confirmed. Your saved card was charged. No second checkout.</p>
+      <a href="/cm-sprint/welcome/">Continue</a>
+    </div>
   </div>
 </section>
 
@@ -378,6 +389,7 @@ var WORTH = {
   <div class="mtxt"><b>$3,500 &middot; one-time</b><small>Secure checkout by Stripe</small></div>
   <a class="btn" data-accept href="https://buy.stripe.com/6oU5kE4SKcmT9lp90Xd7q2H" target="_top">Yes, Coach Me 1:1 <span aria-hidden="true">&#8599;</span></a>
 </div>
+<script src="/cm-sprint/checkout.js"></script>
 <script>
 (function(){
   function money(n){ return "$" + n.toLocaleString("en-US"); }
