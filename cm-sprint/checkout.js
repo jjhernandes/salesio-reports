@@ -19,8 +19,9 @@
       event.preventDefault();
       api("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
         .then(function (result) {
-          if (result.ok && result.body && result.body.url) {
-            window.top.location.href = result.body.url;
+          var body = result && result.body;
+          if (result && result.ok && body && body.url && body.error !== "not_configured") {
+            window.top.location.href = body.url;
             return;
           }
           window.top.location.href = fallback;
@@ -60,16 +61,16 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session_id: sessionId })
       }).then(function (result) {
-        var body = result.body || {};
-        if (result.ok && body.status === "succeeded") {
+        var body = (result && result.body) || {};
+        if (result && result.ok && body.status === "succeeded") {
           showConfirmed();
           return;
         }
-        if (body.url) {
-          window.top.location.href = body.url;
+        if (body.error === "not_configured" || !body.url) {
+          window.top.location.href = fallback;
           return;
         }
-        window.top.location.href = fallback;
+        window.top.location.href = body.url;
       }).catch(function () {
         window.top.location.href = fallback;
       });

@@ -11,6 +11,8 @@ export const FLOW = "cm-sprint";
 
 export const ALLOWED_ORIGINS = new Set([
   "https://reports.sales.io",
+  "https://sales.io",
+  "https://www.sales.io",
   "http://localhost:3000",
   "http://127.0.0.1:3000"
 ]);
