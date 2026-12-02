@@ -1,0 +1,11 @@
+{
+  "name": "salesio-reports",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/upsell-guard.test.js"
+  },
+  "dependencies": {
+    "stripe": "^17.7.0"
+  }
+}
