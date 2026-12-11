@@ -65,6 +65,20 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0;color:var(--ink2);f
 .step i{font-style:normal;font-weight:900;font-size:22px;color:var(--gold);letter-spacing:-1px}
 .step b{display:block;font-size:16px}.step span{color:var(--ink2);font-size:14.5px}
 @media(max-width:680px){.price-grid{grid-template-columns:1fr}}
+
+.embed{position:relative;width:100%;aspect-ratio:853/551;border-radius:14px;overflow:hidden;background:#0e0e0c;border:1px solid var(--line)}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vbelow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:18px}
+.vlist{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:6px}
+.btn.alt{margin-top:0;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pay{display:block;text-align:center;background:#f2f2ee;color:#0A0A08;font-weight:800;text-decoration:none;padding:14px 20px;border-radius:999px;font-size:15px;margin-top:18px}
+body.night .pay{background:var(--gold);color:#000}
+.secure{font-size:12px!important;text-align:center;margin-top:8px!important;opacity:.8}
+.pay-note{margin-top:18px!important;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px!important}
+@media(max-width:680px){.vlist{grid-template-columns:1fr}}
+@media print{.embed{display:none}}
+.pay.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+body.night .pay.alt{background:transparent;color:var(--ink);border-color:var(--gold)}
 </style></head>
 <body>
 <header><div class="brand">sales<span>.io</span></div><button class="tg" id="tg" type="button">Dark mode</button></header>
@@ -72,7 +86,21 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0;color:var(--ink2);f
 <span class="eb">Proposal for Kaitlin</span>
 <h1>Sales team structure &amp; hiring plan</h1>
 <p class="lead">Kaitlin, this is the written version of the walkthrough I recorded for you: how we build your closer and setter team, the structure they walk into, how we run it day to day, and what it costs.</p>
-<nav class="toc"><a href="#video">Walkthrough</a><a href="#deliverables">Deliverables</a><a href="#pricing">Pricing</a><a href="#timeline">Timeline &amp; next steps</a></nav>
+<nav class="toc"><a href="#video">Walkthrough</a><a href="#deliverables">Deliverables</a><a href="#timeline">Timeline</a><a href="#pricing">Pricing</a></nav>
+
+<section id="video" class="vtop">
+<span class="eb">Overview</span>
+<h2>Watch the walkthrough first</h2>
+<div class="embed"><iframe src="https://video.sales.io/video/vid_cmxiw6f1l001w02njfqwh11kq/embed" title="Sales Team Structure &amp; Hiring Plan: walkthrough for Kaitlin" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="vbelow">
+<div>
+<p class="meta">The video covers four things, in this order:</p>
+<ul class="clean vlist"><li>Hiring closers and setters</li><li>The communication structure they work inside</li><li>The master OS and operations</li><li>Pricing and terms</li></ul>
+</div>
+<a class="btn alt" href="https://video.sales.io/video/jjs-video-fqwh11kq" target="_blank" rel="noopener">Watch on video.sales.io</a>
+</div>
+<p class="note">This is the same structure we have already built and run with other teams.</p>
+</section>
 
 <div class="stats">
 <div class="stat"><b>7 to 10 days</b><small>to hire closers and setters and build the structure</small></div>
@@ -80,18 +108,6 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0;color:var(--ink2);f
 <div class="stat"><b>$25K / $20K</b><small>standard / paid in full</small></div>
 </div>
 
-<section id="video">
-<span class="eb">Overview</span>
-<h2>Watch the walkthrough first</h2>
-<div class="video">
-<a class="thumb" href="https://video.sales.io/video/jjs-video-fqwh11kq" target="_blank" rel="noopener" aria-label="Watch the walkthrough video"><div class="ph"><span>Sales Team Structure &amp; Hiring Plan</span><small>Walkthrough for Kaitlin &middot; about 8 minutes</small></div><div class="play"></div></a>
-<div>
-<p class="meta">The video covers four things, in this order:</p>
-<ul class="clean"><li>Hiring closers and setters</li><li>The communication structure they work inside</li><li>The master OS and operations</li><li>Pricing and terms</li></ul>
-<a class="btn" href="https://video.sales.io/video/jjs-video-fqwh11kq" target="_blank" rel="noopener">Watch the video</a>
-</div></div>
-<p class="note">This is the same structure we have already built and run with other teams.</p>
-</section>
 
 <section id="deliverables">
 <span class="eb">Scope</span>
@@ -109,23 +125,6 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0;color:var(--ink2);f
 <ul class="clean"><li>Start at 3 team meetings per week and move to 5 as we ramp up</li><li>The goal is to get you out of the seat, and to make sure the team is solid before taking you out of it</li><li>Managed according to team size</li></ul></div>
 </section>
 
-<section id="pricing">
-<span class="eb">Investment</span>
-<h2>Pricing breakdown</h2>
-<div class="price-grid">
-<div class="price"><small>3 months, standard</small><b>$25K</b><p>Standard price for the 3 month working relationship. You can break it up however you want.</p></div>
-<div class="price pick"><small>3 months, paid in full</small><b>$20K</b><p>If you pay in full, the total comes to $20K.</p></div>
-</div>
-<table style="margin-top:20px"><thead><tr><th>Item</th><th>Terms</th></tr></thead><tbody>
-<tr><td><b>Length</b></td><td>3 month working relationship</td></tr>
-<tr><td><b>Standard price</b></td><td>$25K for the three months</td></tr>
-<tr><td><b>Payment structure</b></td><td>Flexible. You can split it up however you want</td></tr>
-<tr><td><b>Pay in full</b></td><td>$20K total</td></tr>
-<tr><td><b>After 3 months</b></td><td>If you love it, we continue and work annually. If not, you can opt out going forward and you keep the systems and structure</td></tr>
-</tbody></table>
-<p class="note">Even if you opt out after three months, you leave with every system you need to keep moving without us.</p>
-</section>
-
 <section id="timeline">
 <span class="eb">Timeline &amp; next steps</span>
 <h2>What happens, in order</h2>
@@ -135,9 +134,25 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0;color:var(--ink2);f
 <div class="step"><i>3</i><div><b>Ongoing: team management</b><span>3 meetings per week to start, moving to 5 as the team ramps up. I run the coaching and development.</span></div></div>
 <div class="step"><i>4</i><div><b>Month 3: your decision</b><span>Continue annually, or opt out and keep all the systems and structure.</span></div></div>
 </div>
-<p style="margin-top:22px"><b>Next step:</b> if this makes sense for you, let me know. If you have any questions, text me.</p>
-<a class="btn" href="https://video.sales.io/video/jjs-video-fqwh11kq" target="_blank" rel="noopener">Re-watch the walkthrough</a>
 </section>
+<section id="pricing">
+<span class="eb">Investment</span>
+<h2>Pricing breakdown</h2>
+<div class="price-grid">
+<div class="price"><small>3 months, 2 payments</small><b>$25K</b><p>2 payments of $12,500, billed monthly. $25,000 total.</p><a class="pay alt" href="https://buy.stripe.com/aFaeVe1Gy9aH9lp7WTd7q2P" target="_blank" rel="noopener">Pay 2 &times; $12,500</a><p class="secure">Secure checkout via Stripe</p></div>
+<div class="price pick"><small>3 months, paid in full</small><b>$20K</b><p>If you pay in full, the total comes to $20K.</p><a class="pay" href="https://buy.stripe.com/6oUbJ270S72z2X1elhd7q2O" target="_blank" rel="noopener">Pay $20,000 in full</a><p class="secure">Secure checkout via Stripe</p></div>
+</div>
+<table style="margin-top:20px"><thead><tr><th>Item</th><th>Terms</th></tr></thead><tbody>
+<tr><td><b>Length</b></td><td>3 month working relationship</td></tr>
+<tr><td><b>Standard price</b></td><td>$25K for the three months</td></tr>
+<tr><td><b>Payment structure</b></td><td>2 payments of $12,500, billed monthly ($25,000 total)</td></tr>
+<tr><td><b>Pay in full</b></td><td>$20K total</td></tr>
+<tr><td><b>After 3 months</b></td><td>If you love it, we continue and work annually. If not, you can opt out going forward and you keep the systems and structure</td></tr>
+</tbody></table>
+<p class="note">Even if you opt out after three months, you leave with every system you need to keep moving without us.</p>
+<p style="margin-top:18px"><b>Next step:</b> if this makes sense for you, choose either option above to get started, or text me with any questions.</p>
+</section>
+
 <footer>Prepared for Kaitlin by JJ Hernandez &middot; Sales.io</footer>
 </main>
 <script>
