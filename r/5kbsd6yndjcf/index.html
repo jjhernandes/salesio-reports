@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JJ Hernandez — Private Chef Meal Plan &amp; Sprouts Shopping Lists (Dec 20, 2026)</title>
+<style>
+  :root {
+    --forest: #163528;
+    --sage: #2d6a45;
+    --sage-light: #e8f2ec;
+    --sage-tint: #f4f8f5;
+    --gold: #c4a574;
+    --cream: #fff9eb;
+    --bg: #f6f5f0;
+    --card: #ffffff;
+    --ink: #1a221c;
+    --muted: #516056;
+    --border: #d5dfd8;
+    --red-bg: #fdf1f0;
+    --red-ink: #9b1c1c;
+    --red-border: #efc7c4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px 56px;
+  }
+
+  /* Header */
+  header {
+    background: var(--forest);
+    color: #fff;
+    border-bottom: 4px solid var(--gold);
+    padding: 26px 20px 22px;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
+  }
+  header .sub {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #d6e6dc;
+    line-height: 1.45;
+  }
+
+  /* Quick Nav */
+  nav.jump-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .jump-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .jump-inner::-webkit-scrollbar { display: none; }
+  .jump-nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forest);
+    background: var(--sage-tint);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .jump-nav a:hover {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--forest);
+  }
+
+  /* Summary KPI strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0 18px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--sage);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .kpi .k-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kpi .k-val {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-top: 3px;
+    line-height: 1.2;
+  }
+  .kpi .k-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  section {
+    margin-top: 28px;
+    scroll-margin-top: 64px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--forest);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--forest);
+    letter-spacing: -0.01em;
+  }
+  .sec-head .sec-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Cards & Banners */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .callout-cream {
+    background: var(--cream);
+    border: 1px solid #e6d4a8;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .callout-red {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-left: 4px solid var(--red-ink);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--red-ink);
+    margin-bottom: 14px;
+  }
+  .callout-red b, .callout-cream b { font-weight: 700; }
+
+  /* Two-column rule grid */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .rule-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .rule-box h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--sage-light);
+    color: var(--forest);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pill-red {
+    background: var(--red-bg);
+    color: var(--red-ink);
+  }
+  .pill-gold {
+    background: var(--cream);
+    color: #7a5a1e;
+    border: 1px solid #e6d4a8;
+  }
+  ul.clean {
+    list-style: none;
+    padding: 0;
+  }
+  ul.clean li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14px;
+  }
+  ul.clean li:last-child { margin-bottom: 0; }
+  ul.clean li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+    font-weight: 700;
+  }
+  ul.clean.red-bullets li::before { color: var(--red-ink); }
+
+  /* Two Cook Days Banner */
+  .cook-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .cook-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--forest);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .cook-card.thu { border-top-color: var(--gold); }
+  .cook-card h3 {
+    font-size: 15.5px;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+  .cook-card .cook-meta {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+  .cook-card p { font-size: 13.8px; color: var(--ink); }
+
+  /* Meal Variation Cards */
+  .bowl-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .bowl-head {
+    background: var(--forest);
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bowl-head h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .bowl-head .bowl-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bowl-badge {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .bowl-badge.gold {
+    background: var(--gold);
+    color: var(--forest);
+    border-color: var(--gold);
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th {
+    text-align: left;
+    background: var(--sage-tint);
+    color: var(--forest);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .bowl-card td:nth-child(2) { max-width: 240px; }
+  .bowl-card td:nth-child(10) { max-width: 240px; }
+  td {
+    padding: 8px 8px;
+    border-bottom: 1px solid #e7eee9;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.ctr, th.ctr { text-align: center; white-space: nowrap; }
+  tr.total-row td {
+    background: var(--sage-light);
+    font-weight: 700;
+    color: var(--forest);
+    border-top: 2px solid var(--sage);
+  }
+  tr.sat-row td {
+    background: var(--cream);
+  }
+  .cheat-text {
+    color: var(--red-ink);
+    font-weight: 700;
+  }
+  .cook-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--sage-light);
+    color: var(--forest);
+    white-space: nowrap;
+  }
+  .cook-badge.c2 {
+    background: var(--cream);
+    color: #7a5a1e;
+    border: 1px solid #e6d4a8;
+  }
+
+  /* Snack Card */
+  .snack-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sage);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .snack-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .snack-top h3 { font-size: 15.5px; color: var(--forest); }
+  .snack-macros { font-size: 13.5px; font-weight: 700; color: var(--sage); }
+
+  /* Sprouts Shopping Lists */
+  .sprouts-run {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .sprouts-head {
+    background: var(--forest);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sprouts-head.thu-head {
+    background: #234736;
+    border-bottom: 3px solid var(--gold);
+  }
+  .sprouts-head h3 {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .sprouts-head .run-sub {
+    font-size: 13px;
+    color: #d6e6dc;
+    margin-top: 2px;
+  }
+  .btn-reset {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-reset:hover { background: rgba(255,255,255,0.24); }
+
+  .dept-bar {
+    background: var(--sage-light);
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .shop-list {
+    list-style: none;
+    padding: 0;
+  }
+  .shop-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #edf2ee;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .shop-item:last-child { border-bottom: 0; }
+  .shop-item:hover { background: #fafcfa; }
+  .shop-item input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    accent-color: var(--sage);
+    cursor: pointer;
+  }
+  .shop-item .item-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .shop-item .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .shop-item .item-name {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+  .shop-item .item-qty {
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--sage-tint);
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .shop-item .item-spec {
+    font-size: 13px;
+    color: var(--sage);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .shop-item .item-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .shop-item.checked .item-name,
+  .shop-item.checked .item-spec,
+  .shop-item.checked .item-note {
+    text-decoration: line-through;
+    opacity: 0.48;
+  }
+  .shop-item.checked .item-qty {
+    opacity: 0.5;
+  }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 760px) {
+    header { padding: 20px 16px 18px; }
+    header h1 { font-size: 21px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .rules-grid, .cook-grid { grid-template-columns: 1fr; }
+    .card, .rule-box, .cook-card { padding: 14px 15px; }
+    .shop-item { padding: 12px 14px; }
+    .dept-bar { padding: 8px 14px; }
+    th, td { padding: 8px 9px; font-size: 12.5px; }
+  }
+
+  /* Print Styles */
+  @media print {
+    body { background: #fff; font-size: 11px; }
+    nav.jump-nav, .btn-reset { display: none !important; }
+    .wrap { max-width: 100%; padding: 0; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px 16px; }
+    .bowl-head, .sprouts-head, .dept-bar, tr.total-row td, tr.sat-row td, .callout-red, .callout-cream, .kpi {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .bowl-card, .sprouts-run, .rule-box, .cook-card { break-inside: avoid; }
+    .page-break { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Private Chef Meal Prep Brief &amp; Sprouts Farmers Market Lists</div>
+    <h1>JJ Hernandez — Updated Chef Meal Plan</h1>
+    <div class="sub">
+      Updated Dec 20, 2026 &nbsp;&middot;&nbsp; Fresh Kitchen-Inspired Whole-Food Bowls &nbsp;&middot;&nbsp; 27 Boxes/Week (20 JJ + 7 Stephanie) Across 2 Cook Days (Mon &amp; Thu) &nbsp;&middot;&nbsp; 100% Olive Oil &nbsp;&middot;&nbsp; Best Quality Only &nbsp;&middot;&nbsp; No Fish / No Seafood
+    </div>
+  </div>
+</header>
+
+<nav class="jump-nav" aria-label="Jump to section">
+  <div class="jump-inner">
+    <a href="#rules">1. Chef Rules &amp; Two Cooks</a>
+    <a href="#bowls">2. 3 Meal Variations</a>
+    <a href="#schedule">3. Weekly Schedule &amp; Snack</a>
+    <a href="#sprouts-mon">4A. Monday Sprouts List</a>
+    <a href="#sprouts-thu">4B. Thursday Sprouts List</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- Top KPI Strip -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="k-label">Daily Target (Sun–Fri)</div>
+      <div class="k-val">1,837 kcal</div>
+      <div class="k-sub">190.4 g protein &middot; 135 g carbs &middot; 63 g fat</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Weekly Chef Boxes</div>
+      <div class="k-val">27 Boxes</div>
+      <div class="k-sub">20 JJ + 7 Steph (9 of each bowl)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Freshness Cadence</div>
+      <div class="k-val">Mon + Thu</div>
+      <div class="k-sub">15 boxes Mon &middot; 12 boxes Thu (&le;3 days)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Sodium Cap</div>
+      <div class="k-val">&lt;400 mg</div>
+      <div class="k-sub">Per box (300–309 mg est.)</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: CHEF RULES & SOURCING -->
+  <section id="rules">
+    <div class="sec-head">
+      <h2>1. Chef Rules, Sourcing Standards &amp; Two-Cook Cadence</h2>
+      <span class="sec-tag">Sprouts Farmers Market</span>
+    </div>
+
+    <div class="callout-cream">
+      <b>INGREDIENT QUALITY IS OUR #1 PRIORITY:</b> Please buy the <b>best-quality options</b> at Sprouts (100% grass-fed &amp; grass-finished beef, organic pasture-raised chicken thighs, organic produce, cold-pressed EVOO, raw honey) — <b>we completely understand if this raises the grocery bill.</b>
+    </div>
+
+    <div class="callout-red">
+      <b>NON-NEGOTIABLE EXCLUSIONS:</b> <b>NO fish or seafood</b> (no refrigerated fish). <b>NO seed oils</b> (zero canola, soybean, corn, safflower, sunflower, or &ldquo;vegetable&rdquo; oil). <b>NO preservatives, NO GMOs, NO artificial sweeteners or fillers.</b> Also dropping Fairlife/Premier shakes, David Bars, Quest chips, and Biscoff/Nilla wafers completely.
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-box">
+        <h3>Best-Quality Sourcing <span class="pill">Buy the Best</span></h3>
+        <ul class="clean">
+          <li><b>Cooking Oil (Fresh Kitchen Style):</b> Cook everything in <b>100% cold-pressed Extra-Virgin Olive Oil</b> (single-origin, dark glass bottle). Optional: 100% pure cold-pressed Avocado Oil for high-heat steak searing only.</li>
+          <li><b>Beef (Steak &amp; Ground):</b> <b>100% Grass-Fed &amp; Grass-Finished</b>, pasture-raised, non-GMO, no hormones/antibiotics. Lean steak cuts (top sirloin, flank, flat iron) and 93/7 lean ground beef.</li>
+          <li><b>Chicken Thighs:</b> <b>Organic, Pasture-Raised</b> (air-chilled, Certified Humane, boneless skinless, zero added broth or sodium solution). Never buy value packs.</li>
+          <li><b>Produce &amp; Carbs:</b> <b>Organic wherever possible</b> — Brussels sprouts, cremini mushrooms, English/Persian cucumbers, Hass avocados, sweet potatoes, Yukon gold potatoes, mixed berries, herbs, lemons/limes, organic white jasmine &amp; organic brown rice.</li>
+          <li><b>Dairy &amp; Sweetener:</b> <b>FAGE Total 2% Plain Greek Yogurt</b> (milk &amp; live active cultures only) + <b>Raw Unfiltered Organic or Local Honey</b>.</li>
+        </ul>
+      </div>
+
+      <div class="rule-box">
+        <h3>Prep, Sodium &amp; Scaling <span class="pill pill-gold">Execution</span></h3>
+        <ul class="clean">
+          <li><b>Fresh Kitchen Inspiration:</b> Clean, vibrant, olive-oil-roasted whole-food bowls with bright citrus, fresh herbs, honey-glazed Brussels sprouts, crisp raw cucumber, and fresh avocado on top.</li>
+          <li><b>Weigh After Cooking:</b> All protein &amp; carb weights below are <b>cooked weights</b> (6.5 oz cooked steak &approx; 8.5 oz raw; 6.5 oz cooked thigh &approx; 9.0 oz raw; 6.5 oz cooked ground beef &approx; 8.5 oz raw).</li>
+          <li><b>Cold vs. Hot Packing:</b> Pack sliced cucumbers and lime-kissed avocado in a small cold side cup so JJ can reheat the hot bowl and top with cold, crisp veggies.</li>
+          <li><b>Low Sodium (&lt;400 mg/box):</b> Max <b>1/16–1/8 tsp</b> unrefined sea salt per box (or none). Use garlic, lemon/lime zest, fresh herbs, cracked pepper, smoked paprika, cumin, rosemary &amp; raw honey. Zero soy sauce, seasoning salt, bouillon, or bottled sauces.</li>
+          <li><b>Stephanie&rsquo;s Meals Included:</b> Stephanie&rsquo;s <b>1 full meal/day (7 boxes/wk, same full box size)</b> is already baked into the box counts and both Sprouts lists below — zero guesswork needed!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cook-grid">
+      <div class="cook-card">
+        <h3>Cook Day 1 — Monday (15 Boxes + 4 JJ Snacks)</h3>
+        <div class="cook-meta">JJ: 11 boxes (Mon–Thu Lunch) &middot; Stephanie: 4 boxes (Mon–Thu, 1/day)</div>
+        <p><b>Clean Box Split:</b> <b>5 Steak (V1) &middot; 5 Chicken Thigh (V2) &middot; 5 Ground Beef (V3)</b> = 15 boxes.<br>
+        Shop the <b>Monday Sprouts Run</b> below (includes 4 Mon–Thu JJ yogurt snacks + shared pantry staples bought once).</p>
+      </div>
+      <div class="cook-card thu">
+        <h3>Cook Day 2 — Thursday (12 Boxes + 2 JJ Snacks)</h3>
+        <div class="cook-meta">JJ: 9 boxes (Thu Dinner–Sun, excl. Sat Cheat Dinner) &middot; Stephanie: 3 boxes (Fri–Sun, 1/day)</div>
+        <p><b>Clean Box Split:</b> <b>4 Steak (V1) &middot; 4 Chicken Thigh (V2) &middot; 4 Ground Beef (V3)</b> = 12 boxes.<br>
+        Shop the <b>Thursday Sprouts Run</b> for fresh meat, produce &amp; 2 JJ snacks (Fri &amp; Sun; Sat skips yogurt before cheat dinner).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 3 MEAL VARIATIONS -->
+  <section id="bowls">
+    <div class="sec-head">
+      <h2>2. 3 Signature Meal Variations &amp; Exact Portions</h2>
+      <span class="sec-tag">27 Boxes / Week (9 Each) &middot; Fresh Kitchen Style</span>
+    </div>
+
+    <div class="callout-cream">
+      <b>Carb Flexibility:</b> All four approved carbs — <b>organic sweet potatoes (105 g cooked)</b>, <b>organic Yukon gold potatoes (105 g cooked)</b>, <b>organic white jasmine rice (95 g cooked)</b>, and <b>organic brown rice (95 g cooked)</b> — are interchangeable at ~95–124 kcal/box. <i>Optional Wed training bump:</i> +50 g cooked carb at Wed dinner.
+    </div>
+
+    <!-- Variation 1 -->
+    <div class="bowl-card">
+      <div class="bowl-head">
+        <h3>Variation 1: Grass-Fed Steak &amp; Honey-Glazed Brussels Bowl</h3>
+        <div class="bowl-badges">
+          <span class="bowl-badge gold">9 Boxes / Wk (5 Mon + 4 Thu)</span>
+          <span class="bowl-badge">543 kcal &middot; 61.9 g P &middot; 308 mg Na</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Approved Ingredient (Sprouts Best Quality)</th>
+              <th class="ctr">Raw Wt</th>
+              <th class="ctr">Cooked / Packed</th>
+              <th class="num">Kcal</th>
+              <th class="num">Prot</th>
+              <th class="num">Carb</th>
+              <th class="num">Fat</th>
+              <th class="num">Na</th>
+              <th>Prep &amp; Seasoning Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Protein</b></td>
+              <td>100% Grass-Fed &amp; Finished Lean Steak (Top Sirloin, Flank, or Flat Iron, trimmed)</td>
+              <td class="ctr">8.5 oz</td>
+              <td class="ctr"><b>6.5 oz (184 g)</b></td>
+              <td class="num">305</td><td class="num">56.0</td><td class="num">0.0</td><td class="num">8.5</td><td class="num">110</td>
+              <td>Sear in 1/2 tsp EVOO (or pure avocado oil); lemon zest, garlic, rosemary, cracked pepper.</td>
+            </tr>
+            <tr>
+              <td><b>Carb Base</b></td>
+              <td>Organic Roasted Sweet Potatoes <i>(or swap Yukon Gold Potatoes)</i></td>
+              <td class="ctr">135 g</td>
+              <td class="ctr"><b>105 g</b></td>
+              <td class="num">95</td><td class="num">1.9</td><td class="num">21.8</td><td class="num">0.2</td><td class="num">34</td>
+              <td>Cube &amp; roast in 1/2 tsp EVOO with smoked paprika &amp; garlic powder until caramelized.</td>
+            </tr>
+            <tr>
+              <td><b>Hot Veggie</b></td>
+              <td>Organic Honey-Glazed Roasted Brussels Sprouts (1/2 tsp EVOO + 3/4 tsp raw honey)</td>
+              <td class="ctr">105 g</td>
+              <td class="ctr"><b>85 g</b></td>
+              <td class="num">73</td><td class="num">3.0</td><td class="num">11.5</td><td class="num">2.5</td><td class="num">20</td>
+              <td>Halve &amp; roast at 425&deg;F in EVOO until crisp; toss warm with 3/4 tsp raw honey &amp; black pepper.</td>
+            </tr>
+            <tr>
+              <td><b>Fresh Veggie</b></td>
+              <td>Organic English/Persian Cucumber Slices (fresh lemon + parsley)</td>
+              <td class="ctr">65 g</td>
+              <td class="ctr"><b>65 g (cold)</b></td>
+              <td class="num">10</td><td class="num">0.5</td><td class="num">2.5</td><td class="num">0.0</td><td class="num">2</td>
+              <td>Slice crisp, toss with fresh lemon juice &amp; chopped parsley. Pack in cold side cup.</td>
+            </tr>
+            <tr>
+              <td><b>Healthy Fat</b></td>
+              <td>Fresh Organic Avocado (~1/5 med) + 1/2 tsp EVOO (searing/roasting)</td>
+              <td class="ctr">25 g + 1/2 tsp</td>
+              <td class="ctr"><b>25 g + 1/2 tsp</b></td>
+              <td class="num">60</td><td class="num">0.5</td><td class="num">2.1</td><td class="num">6.0</td><td class="num">2</td>
+              <td>Squeeze lime/lemon on avocado to prevent browning; add on top after reheating.</td>
+            </tr>
+            <tr>
+              <td><b>Seasoning</b></td>
+              <td>Salt-Free Lemon-Garlic-Rosemary Rub + max 1/16 tsp unrefined sea salt</td>
+              <td class="ctr">1 tsp rub</td>
+              <td class="ctr">Trace</td>
+              <td class="num">0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">140</td>
+              <td>No bottled marinades or soy sauce. Keep added salt to a tiny pinch or omit.</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="4">VARIATION 1 PER-BOX TOTAL</td>
+              <td class="num">543</td><td class="num">61.9 g</td><td class="num">37.9 g</td><td class="num">17.2 g</td><td class="num">308 mg</td>
+              <td>Pack cucumber &amp; avocado cold for Fresh Kitchen crunch.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Variation 2 -->
+    <div class="bowl-card">
+      <div class="bowl-head">
+        <h3>Variation 2: Pasture-Raised Chicken Thigh &amp; Garlic Mushroom Bowl</h3>
+        <div class="bowl-badges">
+          <span class="bowl-badge gold">9 Boxes / Wk (5 Mon + 4 Thu)</span>
+          <span class="bowl-badge">555 kcal &middot; 52.5 g P &middot; 309 mg Na</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Approved Ingredient (Sprouts Best Quality)</th>
+              <th class="ctr">Raw Wt</th>
+              <th class="ctr">Cooked / Packed</th>
+              <th class="num">Kcal</th>
+              <th class="num">Prot</th>
+              <th class="num">Carb</th>
+              <th class="num">Fat</th>
+              <th class="num">Na</th>
+              <th>Prep &amp; Seasoning Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Protein</b></td>
+              <td>Organic Pasture-Raised Boneless Skinless Chicken Thighs (air-chilled)</td>
+              <td class="ctr">9.0 oz</td>
+              <td class="ctr"><b>6.5 oz (184 g)</b></td>
+              <td class="num">320</td><td class="num">46.5</td><td class="num">0.0</td><td class="num">14.0</td><td class="num">158</td>
+              <td>Roast or pan-sear in 1/2 tsp EVOO with citrus-oregano-smoked paprika-garlic rub.</td>
+            </tr>
+            <tr>
+              <td><b>Carb Base</b></td>
+              <td>Organic White Jasmine Rice <i>(or swap Brown Rice / Gold Potatoes)</i></td>
+              <td class="ctr">33 g dry</td>
+              <td class="ctr"><b>95 g</b></td>
+              <td class="num">124</td><td class="num">2.5</td><td class="num">26.8</td><td class="num">0.3</td><td class="num">2</td>
+              <td>Steam cleanly in filtered water; finish with tiny drizzle of EVOO &amp; fresh herbs.</td>
+            </tr>
+            <tr>
+              <td><b>Hot Veggie</b></td>
+              <td>Organic Saut&eacute;ed Garlic-Herb Cremini / Baby Bella Mushrooms (1/2 tsp EVOO)</td>
+              <td class="ctr">85 g</td>
+              <td class="ctr"><b>60 g</b></td>
+              <td class="num">40</td><td class="num">2.5</td><td class="num">3.0</td><td class="num">2.5</td><td class="num">5</td>
+              <td>Slice &amp; saut&eacute; in EVOO with minced fresh garlic, oregano/thyme &amp; cracked black pepper.</td>
+            </tr>
+            <tr>
+              <td><b>Fresh Veggie</b></td>
+              <td>Organic Cucumber-Herb-Lemon Salad (red wine vinegar + parsley)</td>
+              <td class="ctr">70 g</td>
+              <td class="ctr"><b>70 g (cold)</b></td>
+              <td class="num">11</td><td class="num">0.5</td><td class="num">2.5</td><td class="num">0.0</td><td class="num">2</td>
+              <td>Dice cucumbers; toss with lemon juice, splash of organic red wine vinegar &amp; parsley.</td>
+            </tr>
+            <tr>
+              <td><b>Healthy Fat</b></td>
+              <td>Fresh Organic Avocado (~1/5 med) + 1/2 tsp EVOO (searing)</td>
+              <td class="ctr">25 g + 1/2 tsp</td>
+              <td class="ctr"><b>25 g + 1/2 tsp</b></td>
+              <td class="num">60</td><td class="num">0.5</td><td class="num">2.1</td><td class="num">6.0</td><td class="num">2</td>
+              <td>Dice fresh avocado with lime squeeze; pack cold beside cucumber salad.</td>
+            </tr>
+            <tr>
+              <td><b>Seasoning</b></td>
+              <td>Fresh Kitchen Citrus-Herb Salt-Free Blend + max 1/16 tsp sea salt</td>
+              <td class="ctr">1 tsp rub</td>
+              <td class="ctr">Trace</td>
+              <td class="num">0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">140</td>
+              <td>Fresh lemon finish; zero seed-oil cooking sprays or bottled dressings.</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="4">VARIATION 2 PER-BOX TOTAL</td>
+              <td class="num">555</td><td class="num">52.5 g</td><td class="num">34.4 g</td><td class="num">22.8 g</td><td class="num">309 mg</td>
+              <td>Pack cucumber salad &amp; avocado cold; add after reheating.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Variation 3 -->
+    <div class="bowl-card">
+      <div class="bowl-head">
+        <h3>Variation 3: Grass-Fed Ground Beef, Rice &amp; Honey Brussels Bowl</h3>
+        <div class="bowl-badges">
+          <span class="bowl-badge gold">9 Boxes / Wk (5 Mon + 4 Thu)</span>
+          <span class="bowl-badge">565 kcal &middot; 58.2 g P &middot; 300 mg Na</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Approved Ingredient (Sprouts Best Quality)</th>
+              <th class="ctr">Raw Wt</th>
+              <th class="ctr">Cooked / Packed</th>
+              <th class="num">Kcal</th>
+              <th class="num">Prot</th>
+              <th class="num">Carb</th>
+              <th class="num">Fat</th>
+              <th class="num">Na</th>
+              <th>Prep &amp; Seasoning Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Protein</b></td>
+              <td>100% Grass-Fed &amp; Finished Lean Ground Beef (93/7, pasture-raised)</td>
+              <td class="ctr">8.5 oz</td>
+              <td class="ctr"><b>6.5 oz (184 g)</b></td>
+              <td class="num">315</td><td class="num">50.0</td><td class="num">0.0</td><td class="num">12.0</td><td class="num">130</td>
+              <td>Brown cleanly in skillet (no seed oil); garlic, cumin, smoked paprika, oregano, lime.</td>
+            </tr>
+            <tr>
+              <td><b>Carb Base</b></td>
+              <td>Organic Long-Grain Brown Rice <i>(or swap Gold Potatoes / White Rice)</i></td>
+              <td class="ctr">33 g dry</td>
+              <td class="ctr"><b>95 g</b></td>
+              <td class="num">114</td><td class="num">2.5</td><td class="num">24.2</td><td class="num">1.0</td><td class="num">4</td>
+              <td>Steamed organic brown rice (or roasted Yukon gold potatoes at 105 g cooked).</td>
+            </tr>
+            <tr>
+              <td><b>Hot Veggie 1</b></td>
+              <td>Organic Honey-Glazed Roasted Brussels Sprouts (1/2 tsp EVOO + 3/4 tsp raw honey)</td>
+              <td class="ctr">100 g</td>
+              <td class="ctr"><b>80 g</b></td>
+              <td class="num">70</td><td class="num">2.8</td><td class="num">11.0</td><td class="num">2.5</td><td class="num">18</td>
+              <td>Roast in EVOO until crispy; light drizzle of 3/4 tsp raw organic honey while hot.</td>
+            </tr>
+            <tr>
+              <td><b>Hot Veggie 2</b></td>
+              <td>Organic Saut&eacute;ed Cremini Mushrooms (cooked with ground beef &amp; garlic)</td>
+              <td class="ctr">65 g</td>
+              <td class="ctr"><b>45 g</b></td>
+              <td class="num">16</td><td class="num">2.0</td><td class="num">2.5</td><td class="num">0.2</td><td class="num">4</td>
+              <td>Finely dice &amp; saut&eacute; right in the skillet with the grass-fed beef and fresh garlic.</td>
+            </tr>
+            <tr>
+              <td><b>Fresh Toppings</b></td>
+              <td>Organic Fresh Cucumber Slices (60 g) + Fresh Organic Avocado (25 g)</td>
+              <td class="ctr">60 g + 25 g</td>
+              <td class="ctr"><b>85 g (cold)</b></td>
+              <td class="num">50</td><td class="num">0.9</td><td class="num">4.4</td><td class="num">3.8</td><td class="num">4</td>
+              <td>Pack crisp cucumber &amp; lime-kissed avocado cold so bowl stays fresh.</td>
+            </tr>
+            <tr>
+              <td><b>Seasoning</b></td>
+              <td>Salt-Free Cumin-Garlic-Paprika Blend + cilantro + max 1/16 tsp sea salt</td>
+              <td class="ctr">1 tsp rub</td>
+              <td class="ctr">Trace</td>
+              <td class="num">0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">140</td>
+              <td>Top with fresh chopped cilantro &amp; lime wedge. Strictly under 400 mg sodium.</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="4">VARIATION 3 PER-BOX TOTAL</td>
+              <td class="num">565</td><td class="num">58.2 g</td><td class="num">42.1 g</td><td class="num">19.5 g</td><td class="num">300 mg</td>
+              <td>Pack cucumber &amp; avocado cold; add after reheating.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WEEKLY SCHEDULE & SMALLER SNACK -->
+  <section id="schedule">
+    <div class="sec-head">
+      <h2>3. Weekly Schedule (Mon–Sun) &amp; Smaller Daily Snack</h2>
+      <span class="sec-tag">3 Meals + 1 Small Yogurt Bowl &middot; No Food After 8 PM</span>
+    </div>
+
+    <div class="snack-card">
+      <div class="snack-top">
+        <h3>Daily Snack (Smaller Portion): FAGE 2% Berry-Honey Bowl</h3>
+        <span class="snack-macros">174 kcal &middot; 17.8 g Protein &middot; 20.4 g Carbs &middot; 3.7 g Fat &middot; 63 mg Na</span>
+      </div>
+      <p style="font-size:14px;">
+        <b>170 g (3/4 cup) FAGE Total 2% Plain Greek Yogurt</b> (clean ingredients: milk &amp; live cultures only) + <b>80 g (~1/2 cup) Organic Fresh Mixed Berries</b> (strawberries, blueberries, raspberries) + <b>1 tsp (7 g) Raw Unfiltered Organic Honey</b>. Smaller portion keeps the 3 main meals generous while replacing Fairlife shakes &amp; David Bars completely.
+      </p>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Cook Batch</th>
+              <th>Breakfast</th>
+              <th>Lunch</th>
+              <th>Dinner (by 8 PM)</th>
+              <th>Daily Snack</th>
+              <th class="num">Kcal</th>
+              <th class="num">Protein</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Mon</b></td>
+              <td><span class="cook-badge">Mon Cook (1)</span></td>
+              <td>V2: Chicken Thigh</td>
+              <td>V3: Ground Beef</td>
+              <td>V1: Grass-Fed Steak</td>
+              <td>FAGE 2% Berry-Honey</td>
+              <td class="num"><b>1,837</b></td>
+              <td class="num"><b>190.4 g</b></td>
+            </tr>
+            <tr>
+              <td><b>Tue</b></td>
+              <td><span class="cook-badge">Mon Cook (1)</span></td>
+              <td>V3: Ground Beef</td>
+              <td>V1: Grass-Fed Steak</td>
+              <td>V2: Chicken Thigh</td>
+              <td>FAGE 2% Berry-Honey</td>
+              <td class="num"><b>1,837</b></td>
+              <td class="num"><b>190.4 g</b></td>
+            </tr>
+            <tr>
+              <td><b>Wed</b></td>
+              <td><span class="cook-badge">Mon Cook (1)</span></td>
+              <td>V1: Grass-Fed Steak</td>
+              <td>V2: Chicken Thigh</td>
+              <td>V3: Ground Beef <i>(+carb opt)</i></td>
+              <td>FAGE 2% Berry-Honey</td>
+              <td class="num"><b>1,837</b></td>
+              <td class="num"><b>190.4 g</b></td>
+            </tr>
+            <tr>
+              <td><b>Thu</b></td>
+              <td><span class="cook-badge">Mon B&amp;L</span> <span class="cook-badge c2">Thu D</span></td>
+              <td>V2: Chicken Thigh</td>
+              <td>V3: Ground Beef</td>
+              <td>V1: Grass-Fed Steak <i>(fresh!)</i></td>
+              <td>FAGE 2% Berry-Honey</td>
+              <td class="num"><b>1,837</b></td>
+              <td class="num"><b>190.4 g</b></td>
+            </tr>
+            <tr>
+              <td><b>Fri</b></td>
+              <td><span class="cook-badge c2">Thu Cook (2)</span></td>
+              <td>V3: Ground Beef</td>
+              <td>V1: Grass-Fed Steak</td>
+              <td>V2: Chicken Thigh</td>
+              <td>FAGE 2% Berry-Honey</td>
+              <td class="num"><b>1,837</b></td>
+              <td class="num"><b>190.4 g</b></td>
+            </tr>
+            <tr class="sat-row">
+              <td><b>Sat</b></td>
+              <td><span class="cook-badge c2">Thu Cook (2)</span></td>
+              <td>V1: Grass-Fed Steak</td>
+              <td>V2: Chicken Thigh</td>
+              <td class="cheat-text">CHEAT MEAL (Chef Not Needed, &le;1,500 kcal)</td>
+              <td><i>None (skip before cheat dinner)</i></td>
+              <td class="num"><b>1,098*</b></td>
+              <td class="num"><b>114.4 g*</b></td>
+            </tr>
+            <tr>
+              <td><b>Sun</b></td>
+              <td><span class="cook-badge c2">Thu Cook (2)</span></td>
+              <td>V1: Grass-Fed Steak</td>
+              <td>V2: Chicken Thigh</td>
+              <td>V3: Ground Beef</td>
+              <td>FAGE 2% Berry-Honey</td>
+              <td class="num"><b>1,837</b></td>
+              <td class="num"><b>190.4 g</b></td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="6">JJ SUN–FRI FULL-DAY AVERAGE (20 JJ BOXES + 7 STEPH BOXES = 27 TOTAL + 6 JJ SNACKS / WK)</td>
+              <td class="num">1,837 kcal</td>
+              <td class="num">190.4 g P</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin-top:-6px;">
+      *Saturday totals reflect JJ&rsquo;s Breakfast + Lunch (no yogurt snack before cheat dinner) so he has generous room for his capped Saturday cheat meal. Stephanie receives 1 full-size box/day (Mon–Sun = 7 boxes/week). Every full chef day averages 134.8 g carbs, 63.2 g fat, and 980 mg sodium (~300–309 mg/box) — strictly under 1,900 kcal/day.
+    </p>
+  </section>
+
+  <!-- SECTION 4A: MONDAY SPROUTS SHOPPING LIST -->
+  <section id="sprouts-mon" class="page-break">
+    <div class="sec-head">
+      <h2>4A. Monday Sprouts Farmers Market Run (Cook Day 1)</h2>
+      <span class="sec-tag">15 Boxes (11 JJ + 4 Steph) + 4 Snacks</span>
+    </div>
+
+    <div class="sprouts-run" data-list-id="mon">
+      <div class="sprouts-head">
+        <div>
+          <h3>Monday Sprouts Shopping List — Cook 1</h3>
+          <div class="run-sub">5 Steak &middot; 5 Chicken Thigh &middot; 5 Ground Beef (15 Boxes) &middot; 4 JJ Yogurt Snacks (Mon–Thu) + Shared Pantry Staples (Buy Once)</div>
+        </div>
+        <button class="btn-reset" type="button" onclick="resetList('mon')">Reset Checks</button>
+      </div>
+
+      <div class="dept-bar">Meat &amp; Poultry &mdash; Sprouts Butcher Counter (Best Quality Only &middot; No Fish/Seafood)</div>
+      <ul class="shop-list">
+        <li class="shop-item"><input type="checkbox" data-key="mon-steak"><div class="item-body"><div class="item-top"><span class="item-name">Lean Steak (Top Sirloin, Flank, or Flat Iron)</span><span class="item-qty">2.75–3 lb</span></div><div class="item-spec">100% Grass-Fed &amp; Grass-Finished, Pasture-Raised, Non-GMO (No Hormones/Antibiotics)</div><div class="item-note">5 Steak Boxes @ 8.5 oz raw / 6.5 oz cooked. Trimmed lean.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-chicken"><div class="item-body"><div class="item-top"><span class="item-name">Boneless Skinless Chicken Thighs</span><span class="item-qty">3.0 lb</span></div><div class="item-spec">Organic, Pasture-Raised (Air-Chilled, Certified Humane, No Added Broth/Solution)</div><div class="item-note">5 Chicken Thigh Boxes @ 9.0 oz raw / 6.5 oz cooked. Best quality — no value packs.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-gbeef"><div class="item-body"><div class="item-top"><span class="item-name">Lean Ground Beef (93/7)</span><span class="item-qty">2.75–3 lb</span></div><div class="item-spec">100% Grass-Fed &amp; Grass-Finished, Pasture-Raised, Non-GMO (93% Lean / 7% Fat)</div><div class="item-note">5 Ground Beef Boxes @ 8.5 oz raw / 6.5 oz cooked.</div></div></li>
+      </ul>
+
+      <div class="dept-bar">Organic Produce &mdash; Sprouts Produce (Fresh for Mon–Thu Lunch)</div>
+      <ul class="shop-list">
+        <li class="shop-item"><input type="checkbox" data-key="mon-brussels"><div class="item-body"><div class="item-top"><span class="item-name">Brussels Sprouts</span><span class="item-qty">2.5 lb</span></div><div class="item-spec">Organic Fresh (Whole or Halved — No Pre-Sauced Bags)</div><div class="item-note">10 boxes (5 V1 + 5 V3) — roast in EVOO + drizzle with raw honey.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-mush"><div class="item-body"><div class="item-top"><span class="item-name">Cremini / Baby Bella Mushrooms</span><span class="item-qty">2 lb (4 &times; 8 oz)</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">10 boxes (5 V2 + 5 V3) — saut&eacute; in EVOO with garlic &amp; herbs.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-cuke"><div class="item-body"><div class="item-top"><span class="item-name">English or Persian Cucumbers</span><span class="item-qty">3 large (or 2 bags Persian)</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">15 boxes (~65–70 g/box) — slice crisp &amp; pack cold.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-avo"><div class="item-body"><div class="item-top"><span class="item-name">Hass Avocados</span><span class="item-qty">4 medium</span></div><div class="item-spec">Organic Fresh (Ripe / Ready for Mon–Thu)</div><div class="item-note">15 boxes (~25 g / 1/5 med per box) — squeeze fresh lime/lemon.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-swpot"><div class="item-body"><div class="item-top"><span class="item-name">Sweet Potatoes</span><span class="item-qty">2 lb</span></div><div class="item-spec">Organic Fresh (Garnet or Jewel)</div><div class="item-note">5 Steak boxes @ 105 g cooked — cube &amp; roast in EVOO.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-gpot"><div class="item-body"><div class="item-top"><span class="item-name">Yukon Gold Potatoes (Optional Carb Swap)</span><span class="item-qty">1.5 lb</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">Optional swap for rice or sweet potatoes at 105 g cooked.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-berries"><div class="item-body"><div class="item-top"><span class="item-name">Fresh Mixed Berries (Strawberries, Blueberries, Raspberries)</span><span class="item-qty">2 packs (~16–20 oz)</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">4 Mon–Thu Yogurt Snacks (~80 g / 1/2 cup fruit per bowl).</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-citrus"><div class="item-body"><div class="item-top"><span class="item-name">Lemons &amp; Limes</span><span class="item-qty">3 lemons + 2 limes</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">Cucumber-herb salad, citrus rubs &amp; avocado browning prevention.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-herbs"><div class="item-body"><div class="item-top"><span class="item-name">Fresh Garlic &amp; Herbs (Parsley, Cilantro, Rosemary/Oregano)</span><span class="item-qty">1 set</span></div><div class="item-spec">Organic Fresh (1 head garlic, 1 bunch parsley, 1 bunch cilantro, 1 pack rosemary)</div><div class="item-note">Fresh Kitchen bright herb flavor without extra sodium.</div></div></li>
+      </ul>
+
+      <div class="dept-bar">Dairy &mdash; Sprouts Refrigerated (Clean Ingredients Only)</div>
+      <ul class="shop-list">
+        <li class="shop-item"><input type="checkbox" data-key="mon-fage"><div class="item-body"><div class="item-top"><span class="item-name">FAGE Total 2% Plain Greek Yogurt</span><span class="item-qty">1 &times; 32 oz tub</span></div><div class="item-spec">FAGE Total 2% Plain (Milk &amp; Live Active Cultures Only — No Gums/Sweeteners)</div><div class="item-note">Covers 4 Mon–Thu snacks (6 oz / 170 g each = 24 oz; ~8 oz left over).</div></div></li>
+      </ul>
+
+      <div class="dept-bar">Grains, Oils &amp; Pantry &mdash; Buy Once on Monday / Restock Only as Needed (Skip on Thursday!)</div>
+      <ul class="shop-list">
+        <li class="shop-item"><input type="checkbox" data-key="mon-wrice"><div class="item-body"><div class="item-top"><span class="item-name">White Jasmine or Basmati Rice</span><span class="item-qty">1 lb bag</span></div><div class="item-spec">Organic, Non-GMO, Unbleached (Zero Additives)</div><div class="item-note">Covers both Mon &amp; Thu cooks (lasts 1–2 weeks). Skip if stocked.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-brice"><div class="item-body"><div class="item-top"><span class="item-name">Long-Grain Brown Rice</span><span class="item-qty">1 lb bag</span></div><div class="item-spec">Organic, Non-GMO, Whole-Grain (Zero Additives)</div><div class="item-note">Covers both Mon &amp; Thu cooks (lasts 1–2 weeks). Skip if stocked.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-evoo"><div class="item-body"><div class="item-top"><span class="item-name">Extra-Virgin Olive Oil (EVOO)</span><span class="item-qty">1 bottle (500–750 mL)</span></div><div class="item-spec">100% Cold-Pressed Single-Origin EVOO (Dark Glass Bottle — ZERO Seed Oil Blends)</div><div class="item-note">Primary cooking &amp; roasting oil. Buy once / restock only as needed.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-avooil"><div class="item-body"><div class="item-top"><span class="item-name">Pure Avocado Oil (Optional High-Heat)</span><span class="item-qty">1 bottle (optional)</span></div><div class="item-spec">100% Pure Cold-Pressed Avocado Oil (e.g., Chosen Foods / Primal Kitchen)</div><div class="item-note">Optional for high-heat steak sear only. Skip if already stocked.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-honey"><div class="item-body"><div class="item-top"><span class="item-name">Raw Honey</span><span class="item-qty">1 jar (12–16 oz)</span></div><div class="item-spec">Raw, Unfiltered Organic or Local Honey (100% Pure — No Syrups)</div><div class="item-note">Brussels sprouts glaze + daily yogurt snacks. Covers full week+.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-vin"><div class="item-body"><div class="item-top"><span class="item-name">Red Wine Vinegar (or Raw ACV)</span><span class="item-qty">1 small bottle</span></div><div class="item-spec">Organic, Unfiltered, Zero Preservatives / Sulfites</div><div class="item-note">Cucumber-herb salad. Buy once / restock only as needed.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="mon-spices"><div class="item-body"><div class="item-top"><span class="item-name">Sprouts Bulk / Organic Salt-Free Spices &amp; Fine Sea Salt</span><span class="item-qty">as needed</span></div><div class="item-spec">Black Pepper, Garlic Powder, Smoked Paprika, Cumin, Oregano, Rosemary, Chili Flakes + Unrefined Sea Salt</div><div class="item-note">Skip any already on hand. Never buy seasoning salt, soy sauce, or bouillon.</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 4B: THURSDAY SPROUTS SHOPPING LIST -->
+  <section id="sprouts-thu">
+    <div class="sec-head">
+      <h2>4B. Thursday Sprouts Farmers Market Run (Cook Day 2)</h2>
+      <span class="sec-tag">12 Boxes (9 JJ + 3 Steph) + 2 Snacks</span>
+    </div>
+
+    <div class="sprouts-run" data-list-id="thu">
+      <div class="sprouts-head thu-head">
+        <div>
+          <h3>Thursday Sprouts Shopping List — Cook 2</h3>
+          <div class="run-sub">4 Steak &middot; 4 Chicken Thigh &middot; 4 Ground Beef (12 Boxes) &middot; 2 JJ Yogurt Snacks (Fri &amp; Sun) &middot; Fresh Meat &amp; Produce Only</div>
+        </div>
+        <button class="btn-reset" type="button" onclick="resetList('thu')">Reset Checks</button>
+      </div>
+
+      <div class="dept-bar">Meat &amp; Poultry &mdash; Sprouts Butcher Counter (Best Quality Only &middot; No Fish/Seafood)</div>
+      <ul class="shop-list">
+        <li class="shop-item"><input type="checkbox" data-key="thu-steak"><div class="item-body"><div class="item-top"><span class="item-name">Lean Steak (Top Sirloin, Flank, or Flat Iron)</span><span class="item-qty">2.25–2.5 lb</span></div><div class="item-spec">100% Grass-Fed &amp; Grass-Finished, Pasture-Raised, Non-GMO (No Hormones/Antibiotics)</div><div class="item-note">4 Steak Boxes @ 8.5 oz raw / 6.5 oz cooked. Trimmed lean.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-chicken"><div class="item-body"><div class="item-top"><span class="item-name">Boneless Skinless Chicken Thighs</span><span class="item-qty">2.25–2.5 lb</span></div><div class="item-spec">Organic, Pasture-Raised (Air-Chilled, Certified Humane, No Added Broth/Solution)</div><div class="item-note">4 Chicken Thigh Boxes @ 9.0 oz raw / 6.5 oz cooked. Best quality — no value packs.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-gbeef"><div class="item-body"><div class="item-top"><span class="item-name">Lean Ground Beef (93/7)</span><span class="item-qty">2.25–2.5 lb</span></div><div class="item-spec">100% Grass-Fed &amp; Grass-Finished, Pasture-Raised, Non-GMO (93% Lean / 7% Fat)</div><div class="item-note">4 Ground Beef Boxes @ 8.5 oz raw / 6.5 oz cooked.</div></div></li>
+      </ul>
+
+      <div class="dept-bar">Organic Produce &mdash; Sprouts Produce (Fresh for Thu Dinner–Sun)</div>
+      <ul class="shop-list">
+        <li class="shop-item"><input type="checkbox" data-key="thu-brussels"><div class="item-body"><div class="item-top"><span class="item-name">Brussels Sprouts</span><span class="item-qty">2 lb</span></div><div class="item-spec">Organic Fresh (Whole or Halved — No Pre-Sauced Bags)</div><div class="item-note">8 boxes (4 V1 + 4 V3) — honey-glazed in EVOO + Monday&rsquo;s raw honey.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-mush"><div class="item-body"><div class="item-top"><span class="item-name">Cremini / Baby Bella Mushrooms</span><span class="item-qty">1.5 lb (3 &times; 8 oz)</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">8 boxes (4 V2 + 4 V3) — saut&eacute; in EVOO with garlic &amp; herbs.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-cuke"><div class="item-body"><div class="item-top"><span class="item-name">English or Persian Cucumbers</span><span class="item-qty">2–3 large (or 1–2 bags Persian)</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">12 boxes (~65–70 g/box) — fresh &amp; crisp for Thu–Sun.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-avo"><div class="item-body"><div class="item-top"><span class="item-name">Hass Avocados</span><span class="item-qty">3 medium</span></div><div class="item-spec">Organic Fresh (Ripe / Ready for Thu–Sun)</div><div class="item-note">12 boxes (~25 g / 1/5 med per box) — fresh with lime/lemon.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-swpot"><div class="item-body"><div class="item-top"><span class="item-name">Sweet Potatoes</span><span class="item-qty">1.5 lb</span></div><div class="item-spec">Organic Fresh (Garnet or Jewel)</div><div class="item-note">4 Steak boxes @ 105 g cooked (1.25–1.5 lb) — cube &amp; roast in EVOO.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-gpot"><div class="item-body"><div class="item-top"><span class="item-name">Yukon Gold Potatoes (Optional Carb Swap)</span><span class="item-qty">1.5 lb</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">Optional swap for rice or sweet potatoes at 105 g cooked.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-berries"><div class="item-body"><div class="item-top"><span class="item-name">Fresh Mixed Berries (Strawberries, Blueberries, Raspberries)</span><span class="item-qty">1 pack (12–16 oz)</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">2 Fri &amp; Sun JJ Yogurt Snacks (~80 g / 1/2 cup fruit per bowl; Sat skips yogurt).</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-citrus"><div class="item-body"><div class="item-top"><span class="item-name">Lemons &amp; Limes</span><span class="item-qty">2 lemons + 2 limes</span></div><div class="item-spec">Organic Fresh</div><div class="item-note">Fresh citrus finish for bowls, cucumber salad &amp; avocados.</div></div></li>
+        <li class="shop-item"><input type="checkbox" data-key="thu-herbs"><div class="item-body"><div class="item-top"><span class="item-name">Fresh Herbs (Only if Monday&rsquo;s Are Low)</span><span class="item-qty">as needed</span></div><div class="item-spec">Organic Fresh Parsley / Cilantro</div><div class="item-note">Skip if Monday&rsquo;s bunches are still fresh.</div></div></li>
+      </ul>
+
+      <div class="dept-bar">Dairy &mdash; Sprouts Refrigerated</div>
+      <ul class="shop-list">
+        <li class="shop-item"><input type="checkbox" data-key="thu-fage"><div class="item-body"><div class="item-top"><span class="item-name">FAGE Total 2% Plain Greek Yogurt</span><span class="item-qty">1 &times; 16 oz (or 32 oz) tub</span></div><div class="item-spec">FAGE Total 2% Plain (Clean Ingredients: Milk &amp; Live Cultures Only)</div><div class="item-note">2 Fri &amp; Sun JJ snacks (12 oz; ~8 oz left from Mon tub — grab a small tub or skip if plenty left).</div></div></li>
+      </ul>
+
+      <div class="dept-bar">Pantry Reminder</div>
+      <div style="padding:12px 18px; font-size:13.5px; color:var(--muted);">
+        <b>Do NOT double-buy pantry staples on Thursday:</b> Use Monday&rsquo;s Extra-Virgin Olive Oil, Avocado Oil, Raw Honey, Organic White &amp; Brown Rice, Red Wine Vinegar, and Salt-Free Spices.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    JJ Hernandez Private Chef Plan &middot; Updated Dec 20, 2026 &middot; 27 Boxes/Week (Mon 15 + Thu 12 &middot; 20 JJ + 7 Stephanie) &middot; 100% EVOO &middot; Grass-Fed Beef &middot; Pasture-Raised Chicken &middot; No Fish/Seafood &middot; Sprouts Farmers Market
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const STORAGE_PREFIX = "jj_chef_dec20_";
+    document.querySelectorAll(".shop-item").forEach(function (li) {
+      const cb = li.querySelector('input[type="checkbox"]');
+      if (!cb) return;
+      const key = STORAGE_PREFIX + (cb.dataset.key || "");
+      try {
+        if (localStorage.getItem(key) === "1") {
+          cb.checked = true;
+          li.classList.add("checked");
+        }
+      } catch (e) {}
+
+      function sync() {
+        li.classList.toggle("checked", cb.checked);
+        try {
+          localStorage.setItem(key, cb.checked ? "1" : "0");
+        } catch (e) {}
+      }
+
+      cb.addEventListener("change", sync);
+      li.addEventListener("click", function (ev) {
+        if (ev.target !== cb) {
+          cb.checked = !cb.checked;
+          sync();
+        }
+      });
+    });
+
+    window.resetList = function (listId) {
+      const container = document.querySelector('.sprouts-run[data-list-id="' + listId + '"]');
+      if (!container) return;
+      container.querySelectorAll(".shop-item").forEach(function (li) {
+        const cb = li.querySelector('input[type="checkbox"]');
+        if (!cb) return;
+        cb.checked = false;
+        li.classList.remove("checked");
+        try {
+          localStorage.removeItem(STORAGE_PREFIX + (cb.dataset.key || ""));
+        } catch (e) {}
+      });
+    };
+  })();
+</script>
+</body>
+</html>
