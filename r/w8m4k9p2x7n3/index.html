@@ -668,6 +668,9 @@
       transition: opacity 0.15s;
     }
     .submit-btn:hover { opacity: 0.92; }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+    .result-card.failed { border-color: var(--err); }
+    .result-card.failed h3 { color: var(--err); }
 
     /* Confirmation Output Card */
     .result-card {
@@ -999,7 +1002,7 @@
       <span class="eyebrow">Step 03 · Lock In Your Selection</span>
       <h2>Quick selection &amp; intake form</h2>
       <p class="section-intro">
-        Fill this out in 60 seconds, then tap to copy for Instagram DM or open a pre-filled email straight to JJ.
+        Fill this out in 60 seconds and hit Submit — your request is emailed straight to JJ automatically. A copy-for-Instagram-DM option is there too, just in case.
       </p>
 
       <div class="selection-bar" aria-live="polite">
@@ -1050,17 +1053,17 @@
 
         <div class="form-error" id="formError" role="alert"></div>
 
-        <button type="submit" class="submit-btn">Generate Summary &amp; Send to JJ</button>
+        <button type="submit" class="submit-btn" id="submitBtn">Submit &amp; Send to JJ</button>
       </form>
 
       <div class="result-card" id="resultCard" aria-live="polite">
-        <h3>Ready to send to JJ</h3>
-        <p class="section-intro" style="margin-bottom:0;">
-          Copy the summary below to paste straight into Instagram DM, or tap Email to send it directly to <strong>jj@sales.io</strong>.
+        <h3 id="resultTitle">Sent to JJ!</h3>
+        <p class="section-intro" id="resultMsg" style="margin-bottom:0;">
+          Your request was emailed directly to <strong>jj@sales.io</strong>.
         </p>
         <div class="result-preview" id="resultPreview"></div>
         <div class="action-row">
-          <button type="button" class="btn-copy" id="copyBtn">Copy Filled Form (Paste in IG DM)</button>
+          <button type="button" class="btn-copy" id="copyBtn">Copy for IG DM (optional backup)</button>
           <a class="btn-email" id="emailBtn" href="mailto:jj@sales.io">Send via Email (jj@sales.io)</a>
         </div>
       </div>
@@ -1264,8 +1267,35 @@
 
       renderCustom(false);
 
+      var submitBtn = document.getElementById("submitBtn");
+      var resultTitle = document.getElementById("resultTitle");
+      var resultMsg = document.getElementById("resultMsg");
+      var SUBMIT_LABEL = "Submit & Send to JJ";
+      // FormSubmit endpoint (hashed token for jj@sales.io — activated for reports.sales.io)
+      var FORM_ENDPOINT = "https://formsubmit.co/ajax/8d70e8390532a35acc570a61dc061ce7";
+      var sending = false;
+
+      function showResult(ok) {
+        if (ok) {
+          resultCard.classList.remove("failed");
+          resultTitle.textContent = "Sent to JJ!";
+          resultMsg.textContent = "Sent to JJ! Your request was emailed directly to jj@sales.io — he'll review it and follow up with Looms & invoice details.";
+          emailBtn.style.display = "none";
+        } else {
+          resultCard.classList.add("failed");
+          resultTitle.textContent = "Almost there — please send your request manually";
+          resultMsg.textContent = "We couldn't email your request automatically (connection issue). Nothing is lost: tap Copy for IG DM and paste it to JJ on Instagram, or tap Email to send it to jj@sales.io from your mail app.";
+          emailBtn.style.display = "";
+        }
+        copyBtn.textContent = "Copy for IG DM (optional backup)";
+        copyBtn.classList.remove("copied");
+        resultCard.classList.add("show");
+        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        if (sending) return;
         formError.classList.remove("show");
 
         var name = document.getElementById("fName").value.trim();
@@ -1286,6 +1316,12 @@
 
         if (missing.length > 0) {
           formError.textContent = "Please fill in: " + missing.join(", ") + ".";
+          formError.classList.add("show");
+          return;
+        }
+
+        if (email.indexOf("@") < 1 || email.lastIndexOf(".") < email.indexOf("@")) {
+          formError.textContent = "Please enter a valid email address.";
           formError.classList.add("show");
           return;
         }
@@ -1311,10 +1347,51 @@
           "mailto:jj@sales.io?subject=" + encodeURIComponent(subject) +
           "&body=" + encodeURIComponent(summary);
 
-        copyBtn.textContent = "Copy Filled Form (Paste in IG DM)";
-        copyBtn.classList.remove("copied");
-        resultCard.classList.add("show");
-        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        var payload = {
+          "_subject": "New Sales.io Placement Request — " + name,
+          "_template": "table",
+          "_captcha": "false",
+          "_replyto": email,
+          "Name": name,
+          "Email": email,
+          "Phone": phone,
+          "Preferred Contact for Looms": loomContact,
+          "Preferred Contact for Confirmed Sales Rep": repContact,
+          "Hire": hire,
+          "Job Offer Doc": docDetails || "Will share directly",
+          "Page": "https://reports.sales.io/r/w8m4k9p2x7n3/"
+        };
+
+        sending = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending to JJ...";
+
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
+
+        function finish(ok) {
+          clearTimeout(timer);
+          sending = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = ok ? "Sent to JJ ✓ (submit again to update)" : SUBMIT_LABEL;
+          showResult(ok);
+        }
+
+        if (typeof fetch !== "function") { finish(false); return; }
+
+        fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              var ok = res.ok && data && (data.success === true || data.success === "true");
+              finish(!!ok);
+            });
+          })
+          .catch(function () { finish(false); });
       });
 
       copyBtn.addEventListener("click", function () {
@@ -1323,7 +1400,7 @@
           copyBtn.textContent = "Copied! Paste in IG DM ✓";
           copyBtn.classList.add("copied");
           setTimeout(function () {
-            copyBtn.textContent = "Copy Filled Form (Paste in IG DM)";
+            copyBtn.textContent = "Copy for IG DM (optional backup)";
             copyBtn.classList.remove("copied");
           }, 2600);
         }
