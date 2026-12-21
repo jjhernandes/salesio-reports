@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales.io — Sales Talent &amp; Placement Options for Will Brown</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EAE4D9;
+      --card: #FFFFFF;
+      --soft: #F4F0E8;
+      --line: #E2DDD3;
+      --ink: #0A0A08;
+      --ink2: #55524B;
+      --accent: #A09070;
+      --head: #0E0E0C;
+      --good: #2F7D4F;
+      --good-bg: #EDF6F0;
+      --good-line: #C8E3D1;
+      --err: #B0412E;
+      --err-bg: #FDF1EF;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--head);
+      color: #F2F2EE;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1F1F1C;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      font-size: 19px;
+    }
+    .brand span { color: var(--accent); }
+
+    .header-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #BFBFBF;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 18px 72px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 6.2vw, 48px);
+      font-weight: 900;
+      letter-spacing: -1.8px;
+      line-height: 1.04;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: clamp(20px, 4vw, 25px);
+      font-weight: 900;
+      letter-spacing: -0.7px;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin: 0 0 6px;
+    }
+
+    .lead {
+      font-size: 16.5px;
+      color: var(--ink2);
+      max-width: 680px;
+      margin: 0;
+    }
+
+    .hero { margin-bottom: 22px; }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .quick-nav a {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: border-color 0.15s;
+    }
+    .quick-nav a:hover { border-color: var(--ink); }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      margin: 18px 0;
+    }
+
+    .section-intro {
+      color: var(--ink2);
+      margin: 0 0 18px;
+      font-size: 14.8px;
+    }
+
+    /* Option Group Labels */
+    .group-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      margin: 18px 0 10px;
+    }
+    .group-label:first-of-type { margin-top: 0; }
+
+    /* Selectable Pricing Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pick-card {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      background: var(--soft);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pick-card:hover {
+      border-color: var(--accent);
+    }
+
+    .pick-card.selected {
+      border-color: var(--head);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px var(--head);
+    }
+
+    .pick-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pick-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .pick-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: transparent;
+      background: var(--card);
+    }
+
+    .pick-card.selected .pick-check {
+      background: var(--head);
+      border-color: var(--head);
+      color: #FFFFFF;
+    }
+
+    .pick-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .pick-price {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+    }
+
+    .pick-reg {
+      font-size: 13.5px;
+      color: var(--ink2);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .save-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--good);
+      background: var(--good-bg);
+      border: 1px solid var(--good-line);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      align-self: flex-start;
+    }
+
+    .pick-desc {
+      font-size: 13px;
+      color: var(--ink2);
+      margin-top: 2px;
+    }
+
+    /* Option 2 Annual Retainer Card */
+    .retainer-card {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      background: var(--head);
+      color: #F2F2EE;
+      border: 2px solid var(--head);
+      border-radius: 16px;
+      padding: 22px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+
+    .retainer-card:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .retainer-card.selected {
+      box-shadow: 0 0 0 3px var(--accent);
+    }
+
+    .retainer-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #0E0E0C;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .retainer-card h3 {
+      color: #FFFFFF;
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+
+    .retainer-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #CFCFC8;
+      max-width: 520px;
+    }
+
+    .retainer-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .retainer-price {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .retainer-price small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 5px;
+    }
+
+    .retainer-status {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F2F2EE;
+    }
+
+    .retainer-card.selected .retainer-status {
+      background: #4ADE80;
+      color: #0A0A08;
+    }
+
+    /* Option 3 Custom Builder */
+    .custom-box {
+      background: var(--soft);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .custom-box.selected {
+      border-color: var(--head);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px var(--head);
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .counter-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-card strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .counter-card small {
+      color: var(--ink2);
+      font-size: 12.5px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .step-btn:hover { border-color: var(--ink); }
+
+    .step-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .custom-footer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .custom-total {
+      font-size: 14px;
+      color: var(--ink2);
+    }
+
+    .custom-total b {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.6px;
+      margin-right: 6px;
+    }
+
+    .custom-use-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--head);
+      background: var(--head);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .retainer-tip {
+      display: none;
+      margin-top: 12px;
+      background: var(--good-bg);
+      border: 1px solid var(--good-line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #1F5134;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .retainer-tip.show { display: flex; }
+
+    .tip-switch-btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: var(--good);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 3 Simple Steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--head);
+      color: #F2F2EE;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 14.3px;
+      color: var(--ink2);
+    }
+
+    .guarantee-strip {
+      margin-top: 14px;
+      background: var(--good-bg);
+      border: 1px solid var(--good-line);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: #1F5134;
+    }
+
+    /* Interactive Form */
+    .selection-bar {
+      background: var(--head);
+      color: #F2F2EE;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selection-bar small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .selection-bar strong {
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .selection-price {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: #4ADE80;
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field label span {
+      color: var(--ink2);
+      font-weight: 500;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--head);
+      background: #FFFFFF;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-error {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--err-bg);
+      border: 1px solid #EBC0B8;
+      color: var(--err);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .form-error.show { display: block; }
+
+    .submit-btn {
+      margin-top: 16px;
+      width: 100%;
+      font: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      background: var(--head);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .submit-btn:hover { opacity: 0.92; }
+
+    /* Confirmation Output Card */
+    .result-card {
+      display: none;
+      margin-top: 20px;
+      background: var(--soft);
+      border: 2px solid var(--good);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .result-card.show { display: block; }
+
+    .result-card h3 {
+      color: var(--good);
+      margin-bottom: 6px;
+    }
+
+    .result-preview {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.8px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin: 12px 0 16px;
+      color: var(--ink);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-copy,
+    .btn-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-copy {
+      background: var(--head);
+      color: #FFFFFF;
+      border: 1.5px solid var(--head);
+    }
+    .btn-copy.copied {
+      background: var(--good);
+      border-color: var(--good);
+    }
+
+    .btn-email {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--head);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink2);
+      font-size: 12.5px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 680px) {
+      header { padding: 14px 16px; }
+      main { padding: 26px 14px 56px; }
+      section { padding: 20px 16px; }
+      .grid-2,
+      .grid-3,
+      .custom-grid,
+      .form-grid,
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+      .retainer-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .retainer-right { text-align: left; }
+    }
+
+    @media print {
+      header, .quick-nav, .submit-btn, .action-row, .stepper { display: none; }
+      body { background: #FFFFFF; font-size: 13px; }
+      main { padding: 0; max-width: 100%; }
+      section {
+        border: 1px solid #DDD;
+        border-radius: 10px;
+        padding: 16px;
+        margin: 10px 0;
+        break-inside: avoid;
+      }
+      .retainer-card, .selection-bar {
+        background: #F4F0E8;
+        color: #0A0A08;
+        border: 1px solid #0A0A08;
+      }
+      .retainer-card h3, .retainer-card p, .retainer-price, .selection-price {
+        color: #0A0A08;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">sales<span>.io</span></div>
+    <div class="header-tag">Prepared for Will Brown</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="eyebrow">Sales Talent &amp; Placement Options</span>
+      <h1>Pick your seats. We bring the talent.</h1>
+      <p class="lead">
+        Hey Will — great connecting through Dr. Mike Diamonds. Here is the simplest breakdown of our direct placement pricing, multi-hire discounts, and annual pipeline option. Tap your choice below and fill out the quick form to lock it in.
+      </p>
+      <nav class="quick-nav" aria-label="Jump to section">
+        <a href="#pricing">1. Pricing &amp; Options</a>
+        <a href="#process">2. How It Works (3 Steps)</a>
+        <a href="#intake">3. Quick Selection Form</a>
+      </nav>
+    </div>
+
+    <!-- SECTION 1: PRICING & INTERACTIVE OPTIONS -->
+    <section id="pricing">
+      <span class="eyebrow">Step 01 · Choose Your Option</span>
+      <h2>Direct placement, bundles, or unlimited annual pipeline</h2>
+      <p class="section-intro">
+        Hire however you want, however many you want through us. Tap any option below — it automatically loads into your form at the bottom.
+      </p>
+
+      <!-- OPTION 1 -->
+      <div class="group-label">Option 1A · Direct Placement (Hand-Selected Single Seat)</div>
+      <div class="grid-2">
+        <button type="button" class="pick-card" data-preset="1-setter" data-label="Option 1: Direct Placement — 1 Setter" data-price="2000" data-reg="2000">
+          <div class="pick-top">
+            <span class="pick-name">1 Setter</span>
+            <span class="pick-check">✓</span>
+          </div>
+          <div class="pick-price-row">
+            <span class="pick-price">$2,000</span>
+          </div>
+          <span class="pick-desc">Hand-selected &amp; vetted setter matched to your offer.</span>
+        </button>
+
+        <button type="button" class="pick-card selected" data-preset="1-closer" data-label="Option 1: Direct Placement — 1 Closer" data-price="4000" data-reg="4000">
+          <div class="pick-top">
+            <span class="pick-name">1 Closer</span>
+            <span class="pick-check">✓</span>
+          </div>
+          <div class="pick-price-row">
+            <span class="pick-price">$4,000</span>
+          </div>
+          <span class="pick-desc">Hand-selected &amp; vetted closer matched to your offer.</span>
+        </button>
+      </div>
+
+      <div class="group-label">Option 1B · Multi-Hire Bundles (Discounted)</div>
+      <div class="grid-3">
+        <button type="button" class="pick-card" data-preset="2-setters" data-label="Option 1 Bundle: 2 Setters" data-price="3500" data-reg="4000">
+          <div class="pick-top">
+            <span class="pick-name">2 Setters</span>
+            <span class="pick-check">✓</span>
+          </div>
+          <div class="pick-price-row">
+            <span class="pick-price">$3,500</span>
+            <span class="pick-reg">$4,000</span>
+          </div>
+          <span class="save-pill">Save $500</span>
+        </button>
+
+        <button type="button" class="pick-card" data-preset="1-setter-1-closer" data-label="Option 1 Bundle: 1 Setter + 1 Closer" data-price="5250" data-reg="6000">
+          <div class="pick-top">
+            <span class="pick-name">1 Setter + 1 Closer</span>
+            <span class="pick-check">✓</span>
+          </div>
+          <div class="pick-price-row">
+            <span class="pick-price">$5,250</span>
+            <span class="pick-reg">$6,000</span>
+          </div>
+          <span class="save-pill">Save $750</span>
+        </button>
+
+        <button type="button" class="pick-card" data-preset="2-closers" data-label="Option 1 Bundle: 2 Closers" data-price="7000" data-reg="8000">
+          <div class="pick-top">
+            <span class="pick-name">2 Closers</span>
+            <span class="pick-check">✓</span>
+          </div>
+          <div class="pick-price-row">
+            <span class="pick-price">$7,000</span>
+            <span class="pick-reg">$8,000</span>
+          </div>
+          <span class="save-pill">Save $1,000</span>
+        </button>
+
+        <button type="button" class="pick-card" data-preset="3-setters" data-label="Option 1 Bundle: 3 Setters" data-price="5000" data-reg="6000">
+          <div class="pick-top">
+            <span class="pick-name">3 Setters</span>
+            <span class="pick-check">✓</span>
+          </div>
+          <div class="pick-price-row">
+            <span class="pick-price">$5,000</span>
+            <span class="pick-reg">$6,000</span>
+          </div>
+          <span class="save-pill">Save $1,000</span>
+        </button>
+
+        <button type="button" class="pick-card" data-preset="3-closers" data-label="Option 1 Bundle: 3 Closers" data-price="9750" data-reg="12000">
+          <div class="pick-top">
+            <span class="pick-name">3 Closers</span>
+            <span class="pick-check">✓</span>
+          </div>
+          <div class="pick-price-row">
+            <span class="pick-price">$9,750</span>
+            <span class="pick-reg">$12,000</span>
+          </div>
+          <span class="save-pill">Save $2,250</span>
+        </button>
+      </div>
+
+      <!-- OPTION 2 -->
+      <div class="group-label">Option 2 · Unlimited Annual Pipeline</div>
+      <button type="button" class="retainer-card" id="retainerBtn">
+        <div>
+          <span class="retainer-badge">Best Value for Scaling Teams</span>
+          <h3>Annual Pipeline Retainer</h3>
+          <p>Endless closers &amp; setters in a dedicated Sales.io pipeline for 12 months. Hire however you want, however many you want through us all year.</p>
+        </div>
+        <div class="retainer-right">
+          <div class="retainer-price">$10,000<small>Per Year · Unlimited</small></div>
+          <span class="retainer-status" id="retainerStatus">Select Option 2</span>
+        </div>
+      </button>
+
+      <!-- OPTION 3 -->
+      <div class="group-label">Option 3 · Customize Your Own Mix</div>
+      <div class="custom-box" id="customBox">
+        <div class="pick-top">
+          <span class="pick-name">Build your exact Setter &amp; Closer mix</span>
+          <span class="pick-desc" style="margin:0;">Multi-hire discounts apply automatically</span>
+        </div>
+
+        <div class="custom-grid">
+          <div class="counter-card">
+            <div>
+              <strong>Setters</strong>
+              <small>$2,000 base each</small>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-role="setters" data-delta="-1" aria-label="Decrease setters">−</button>
+              <span class="step-val" id="setterCount">1</span>
+              <button type="button" class="step-btn" data-role="setters" data-delta="1" aria-label="Increase setters">+</button>
+            </div>
+          </div>
+
+          <div class="counter-card">
+            <div>
+              <strong>Closers</strong>
+              <small>$4,000 base each</small>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-role="closers" data-delta="-1" aria-label="Decrease closers">−</button>
+              <span class="step-val" id="closerCount">2</span>
+              <button type="button" class="step-btn" data-role="closers" data-delta="1" aria-label="Increase closers">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-footer">
+          <div class="custom-total" id="customTotalText">
+            <b>$8,300</b> <span class="pick-reg">$10,000</span> · Save $1,700
+          </div>
+          <button type="button" class="custom-use-btn" id="useCustomBtn">Use Custom Mix</button>
+        </div>
+
+        <div class="retainer-tip" id="retainerTip">
+          <span id="retainerTipText">At $10,000/yr, the Annual Pipeline Retainer gives you unlimited closers &amp; setters all year.</span>
+          <button type="button" class="tip-switch-btn" id="switchRetainerBtn">Switch to $10,000 Annual Pipeline</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3 SIMPLE STEPS -->
+    <section id="process">
+      <span class="eyebrow">Step 02 · Simple 3-Step Process</span>
+      <h2>How it works from start to hire</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Share Your Job Offer Doc / Role Details</h3>
+            <p>Send a link or quick breakdown covering your offer &amp; monthly revenue, how many closers/setters you need, daily call slots &amp; lead volume, commission/OTE structure, and rep expectations.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Review Looms &amp; Confirm Your Rep</h3>
+            <p>We send vetted candidate Loom videos straight to your preferred contact channel. Once you confirm who you want, we connect them directly to your reliable contact number or channel.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Invoice &amp; 30-Day Replacement Guarantee</h3>
+            <p>Once your hire is confirmed, we send the invoice. Every hire is backed by a <strong>30-day replacement guarantee</strong> — if you don't like a sales rep within 30 days, we replace them.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="guarantee-strip">
+        <strong>30-Day Replacement Guarantee:</strong> You only get invoiced once your rep is confirmed, and if any rep isn't the right fit within 30 days, we replace them.
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE FORM -->
+    <section id="intake">
+      <span class="eyebrow">Step 03 · Lock In Your Selection</span>
+      <h2>Quick selection &amp; intake form</h2>
+      <p class="section-intro">
+        Fill this out in 60 seconds, then tap to copy for Instagram DM or open a pre-filled email straight to JJ.
+      </p>
+
+      <div class="selection-bar" aria-live="polite">
+        <div>
+          <small>Your Selection</small>
+          <strong id="summaryLabel">Option 1: Direct Placement — 1 Closer</strong>
+        </div>
+        <div class="selection-price" id="summaryPrice">$4,000</div>
+      </div>
+
+      <form id="placementForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Name *</label>
+            <input id="fName" name="name" type="text" placeholder="Will Brown" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="fEmail">Email *</label>
+            <input id="fEmail" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="fPhone">Phone Number *</label>
+            <input id="fPhone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel" required>
+          </div>
+
+          <div class="field">
+            <label for="fLoomContact">Preferred Contact for Looms *</label>
+            <input id="fLoomContact" name="loomContact" type="text" placeholder="e.g. IG DM @willia_mbrown, WhatsApp, Text, Slack" required>
+          </div>
+
+          <div class="field full">
+            <label for="fRepContact">Preferred Contact for Confirmed Sales Rep * <span>(reliable number or channel to connect your rep)</span></label>
+            <input id="fRepContact" name="repContact" type="text" placeholder="e.g. Direct cell number, WhatsApp, or Slack channel" required>
+          </div>
+
+          <div class="field full">
+            <label for="fHire">Hire * <span>(auto-filled from your selection — feel free to add notes)</span></label>
+            <input id="fHire" name="hire" type="text" value="Option 1: Direct Placement — 1 Closer ($4,000)" required>
+          </div>
+
+          <div class="field full">
+            <label for="fDoc">Job Offer Doc Link / Role Details <span>(optional — Google Doc/PDF link, monthly revenue, call slots, comp/OTE, expectations)</span></label>
+            <textarea id="fDoc" name="docDetails" placeholder="Paste your Job Offer Doc link here, or jot down monthly revenue, daily call slots, commission/OTE, and rep expectations..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-error" id="formError" role="alert"></div>
+
+        <button type="submit" class="submit-btn">Generate Summary &amp; Send to JJ</button>
+      </form>
+
+      <div class="result-card" id="resultCard" aria-live="polite">
+        <h3>Ready to send to JJ</h3>
+        <p class="section-intro" style="margin-bottom:0;">
+          Copy the summary below to paste straight into Instagram DM, or tap Email to send it directly to <strong>jj@sales.io</strong>.
+        </p>
+        <div class="result-preview" id="resultPreview"></div>
+        <div class="action-row">
+          <button type="button" class="btn-copy" id="copyBtn">Copy Filled Form (Paste in IG DM)</button>
+          <a class="btn-email" id="emailBtn" href="mailto:jj@sales.io">Send via Email (jj@sales.io)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Sales.io · Prepared for Will Brown · Questions? DM JJ or email jj@sales.io
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var PRESET_MAP = {
+        "1,0": { total: 2000, reg: 2000, save: 0, note: "1 Setter" },
+        "0,1": { total: 4000, reg: 4000, save: 0, note: "1 Closer" },
+        "2,0": { total: 3500, reg: 4000, save: 500, note: "2 Setters" },
+        "1,1": { total: 5250, reg: 6000, save: 750, note: "1 Setter + 1 Closer" },
+        "0,2": { total: 7000, reg: 8000, save: 1000, note: "2 Closers" },
+        "3,0": { total: 5000, reg: 6000, save: 1000, note: "3 Setters" },
+        "0,3": { total: 9750, reg: 12000, save: 2250, note: "3 Closers" }
+      };
+
+      var state = {
+        mode: "preset",
+        label: "Option 1: Direct Placement — 1 Closer",
+        priceText: "$4,000",
+        hireText: "Option 1: Direct Placement — 1 Closer ($4,000)",
+        setters: 1,
+        closers: 2
+      };
+
+      var presetCards = Array.prototype.slice.call(document.querySelectorAll(".pick-card[data-preset]"));
+      var retainerBtn = document.getElementById("retainerBtn");
+      var retainerStatus = document.getElementById("retainerStatus");
+      var customBox = document.getElementById("customBox");
+      var setterCountEl = document.getElementById("setterCount");
+      var closerCountEl = document.getElementById("closerCount");
+      var customTotalText = document.getElementById("customTotalText");
+      var useCustomBtn = document.getElementById("useCustomBtn");
+      var retainerTip = document.getElementById("retainerTip");
+      var retainerTipText = document.getElementById("retainerTipText");
+      var switchRetainerBtn = document.getElementById("switchRetainerBtn");
+
+      var summaryLabel = document.getElementById("summaryLabel");
+      var summaryPrice = document.getElementById("summaryPrice");
+      var fHire = document.getElementById("fHire");
+
+      var form = document.getElementById("placementForm");
+      var formError = document.getElementById("formError");
+      var resultCard = document.getElementById("resultCard");
+      var resultPreview = document.getElementById("resultPreview");
+      var copyBtn = document.getElementById("copyBtn");
+      var emailBtn = document.getElementById("emailBtn");
+
+      function fmtMoney(n) {
+        return "$" + Number(n).toLocaleString("en-US");
+      }
+
+      function plural(count, singular, pluralWord) {
+        return count + " " + (count === 1 ? singular : pluralWord);
+      }
+
+      function calcCustom(setters, closers) {
+        var seats = setters + closers;
+        var reg = setters * 2000 + closers * 4000;
+        if (seats === 0) {
+          return { total: 0, reg: 0, save: 0, seats: 0, mixLabel: "0 seats" };
+        }
+
+        var parts = [];
+        if (setters > 0) parts.push(plural(setters, "Setter", "Setters"));
+        if (closers > 0) parts.push(plural(closers, "Closer", "Closers"));
+        var mixLabel = parts.join(" + ");
+
+        var key = setters + "," + closers;
+        if (PRESET_MAP[key]) {
+          var p = PRESET_MAP[key];
+          return { total: p.total, reg: p.reg, save: p.save, seats: seats, mixLabel: mixLabel };
+        }
+
+        var rate = seats === 2 ? 0.125 : 0.17;
+        var discounted = Math.round((reg * (1 - rate)) / 50) * 50;
+        var save = reg - discounted;
+        return { total: discounted, reg: reg, save: save, seats: seats, mixLabel: mixLabel };
+      }
+
+      function clearSelectionUI() {
+        presetCards.forEach(function (c) { c.classList.remove("selected"); });
+        retainerBtn.classList.remove("selected");
+        retainerStatus.textContent = "Select Option 2";
+        customBox.classList.remove("selected");
+      }
+
+      function syncSummary() {
+        summaryLabel.textContent = state.label;
+        summaryPrice.textContent = state.priceText;
+        fHire.value = state.hireText;
+      }
+
+      function selectPreset(card) {
+        clearSelectionUI();
+        card.classList.add("selected");
+        var label = card.getAttribute("data-label");
+        var price = Number(card.getAttribute("data-price"));
+        var reg = Number(card.getAttribute("data-reg"));
+        var save = reg - price;
+
+        state.mode = "preset";
+        state.label = label;
+        state.priceText = fmtMoney(price);
+        state.hireText = save > 0
+          ? label + " (" + fmtMoney(price) + " — reg. " + fmtMoney(reg) + ", save " + fmtMoney(save) + ")"
+          : label + " (" + fmtMoney(price) + ")";
+        syncSummary();
+      }
+
+      function selectRetainer() {
+        clearSelectionUI();
+        retainerBtn.classList.add("selected");
+        retainerStatus.textContent = "Selected ✓";
+
+        state.mode = "retainer";
+        state.label = "Option 2: Annual Pipeline Retainer (Unlimited Closers & Setters)";
+        state.priceText = "$10,000 / yr";
+        state.hireText = "Option 2: Annual Pipeline Retainer — Unlimited Closers & Setters ($10,000/year)";
+        syncSummary();
+      }
+
+      function renderCustom(applyToSelection) {
+        setterCountEl.textContent = String(state.setters);
+        closerCountEl.textContent = String(state.closers);
+
+        var calc = calcCustom(state.setters, state.closers);
+        if (calc.seats === 0) {
+          customTotalText.innerHTML = "<b>$0</b> Select at least 1 setter or closer";
+          retainerTip.classList.remove("show");
+          return;
+        }
+
+        if (calc.save > 0) {
+          customTotalText.innerHTML =
+            "<b>" + fmtMoney(calc.total) + "</b> " +
+            '<span class="pick-reg">' + fmtMoney(calc.reg) + "</span> · Save " + fmtMoney(calc.save);
+        } else {
+          customTotalText.innerHTML = "<b>" + fmtMoney(calc.total) + "</b> Direct placement";
+        }
+
+        if (calc.total >= 10000) {
+          retainerTipText.textContent =
+            "Your custom mix is " + fmtMoney(calc.total) +
+            " — at $10,000/yr, the Annual Pipeline Retainer gives you unlimited closers & setters all year.";
+          retainerTip.classList.add("show");
+        } else {
+          retainerTip.classList.remove("show");
+        }
+
+        if (applyToSelection) {
+          clearSelectionUI();
+          customBox.classList.add("selected");
+          state.mode = "custom";
+          state.label = "Option 3: Custom Mix — " + calc.mixLabel;
+          state.priceText = fmtMoney(calc.total);
+          state.hireText = calc.save > 0
+            ? "Option 3: Custom Mix — " + calc.mixLabel + " (" + fmtMoney(calc.total) + " — reg. " + fmtMoney(calc.reg) + ", save " + fmtMoney(calc.save) + ")"
+            : "Option 3: Custom Mix — " + calc.mixLabel + " (" + fmtMoney(calc.total) + ")";
+          syncSummary();
+        }
+      }
+
+      presetCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          selectPreset(card);
+        });
+      });
+
+      retainerBtn.addEventListener("click", selectRetainer);
+
+      Array.prototype.slice.call(document.querySelectorAll(".step-btn")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var role = btn.getAttribute("data-role");
+          var delta = Number(btn.getAttribute("data-delta"));
+          if (role === "setters") {
+            state.setters = Math.max(0, Math.min(20, state.setters + delta));
+          } else {
+            state.closers = Math.max(0, Math.min(20, state.closers + delta));
+          }
+          if (state.setters === 0 && state.closers === 0) {
+            if (role === "setters") state.setters = 1;
+            else state.closers = 1;
+          }
+          renderCustom(true);
+        });
+      });
+
+      useCustomBtn.addEventListener("click", function () {
+        if (state.setters === 0 && state.closers === 0) state.closers = 1;
+        renderCustom(true);
+      });
+
+      switchRetainerBtn.addEventListener("click", selectRetainer);
+
+      renderCustom(false);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        formError.classList.remove("show");
+
+        var name = document.getElementById("fName").value.trim();
+        var email = document.getElementById("fEmail").value.trim();
+        var phone = document.getElementById("fPhone").value.trim();
+        var loomContact = document.getElementById("fLoomContact").value.trim();
+        var repContact = document.getElementById("fRepContact").value.trim();
+        var hire = fHire.value.trim();
+        var docDetails = document.getElementById("fDoc").value.trim();
+
+        var missing = [];
+        if (!name) missing.push("Name");
+        if (!email) missing.push("Email");
+        if (!phone) missing.push("Phone Number");
+        if (!loomContact) missing.push("Preferred Contact for Looms");
+        if (!repContact) missing.push("Preferred Contact for Confirmed Sales Rep");
+        if (!hire) missing.push("Hire");
+
+        if (missing.length > 0) {
+          formError.textContent = "Please fill in: " + missing.join(", ") + ".";
+          formError.classList.add("show");
+          return;
+        }
+
+        var lines = [
+          "SALES.IO PLACEMENT REQUEST",
+          "────────────────────────────",
+          "Name: " + name,
+          "Email: " + email,
+          "Phone: " + phone,
+          "Preferred Contact for Looms: " + loomContact,
+          "Preferred Contact for Confirmed Sales Rep: " + repContact,
+          "Hire: " + hire,
+          "Job Offer Doc / Role Details: " + (docDetails || "Will share directly"),
+          "────────────────────────────",
+          "Terms acknowledged: Invoice issued upon rep confirmation · 30-day replacement guarantee."
+        ];
+        var summary = lines.join("\n");
+
+        resultPreview.textContent = summary;
+        var subject = "Sales.io Placement Selection — " + name;
+        emailBtn.href =
+          "mailto:jj@sales.io?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(summary);
+
+        copyBtn.textContent = "Copy Filled Form (Paste in IG DM)";
+        copyBtn.classList.remove("copied");
+        resultCard.classList.add("show");
+        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        var text = resultPreview.textContent;
+        function markCopied() {
+          copyBtn.textContent = "Copied! Paste in IG DM ✓";
+          copyBtn.classList.add("copied");
+          setTimeout(function () {
+            copyBtn.textContent = "Copy Filled Form (Paste in IG DM)";
+            copyBtn.classList.remove("copied");
+          }, 2600);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+
+        function fallbackCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { document.execCommand("copy"); } catch (err) {}
+          document.body.removeChild(ta);
+          markCopied();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
