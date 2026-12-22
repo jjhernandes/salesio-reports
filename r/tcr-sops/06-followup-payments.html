@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 - Follow-Up, No-Show Recovery &amp; Payment Collection SOP | Top Creator Reserve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  /* Siren / Top Creator Reserve Primary Palette */
+  --white: #FFFFFF;
+  --addison: #D0B1F8;
+  --addison-soft: #F5EEFE;
+  --retro-black: #1F1F1F;
+  --tcr-violet: #6B3EDF;
+  --tcr-violet-dark: #542BC2;
+
+  /* Siren Grayscale Palette */
+  --graphite: #6E7180;
+  --space: #9DA2B3;
+  --steel: #BCBFCC;
+  --smoke: #D3D6E0;
+  --cloud: #EDEFF7;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--retro-black);
+  background: var(--cloud);
+  font-size: 15.5px;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.03em;
+  color: var(--retro-black);
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.caption {
+  letter-spacing: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--retro-black);
+  color: var(--white);
+  border-bottom: 1px solid rgba(208, 177, 248, 0.22);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.tcr-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--addison);
+  color: var(--retro-black);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #DFC7FA;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--retro-black);
+  border-color: var(--smoke);
+}
+
+.btn-outline:hover {
+  border-color: var(--tcr-violet);
+  color: var(--tcr-violet);
+}
+
+/* Hub Layout */
+.hub-hero {
+  background: var(--retro-black);
+  color: var(--white);
+  padding: 52px 24px 48px;
+  border-bottom: 4px solid var(--addison);
+}
+
+.hub-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--addison);
+  color: var(--retro-black);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hub-hero h1 {
+  color: var(--white);
+  font-size: clamp(32px, 4.5vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.hub-hero p {
+  color: var(--steel);
+  font-size: 17px;
+  max-width: 680px;
+  margin: 0 0 28px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(208, 177, 248, 0.25);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--addison);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.03em;
+}
+
+.stat-sub {
+  font-size: 12.5px;
+  color: var(--space);
+  margin-top: 2px;
+}
+
+.hub-container {
+  max-width: 1120px;
+  margin: 36px auto 64px;
+  padding: 0 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.section-header span {
+  color: var(--graphite);
+  font-size: 13.5px;
+}
+
+.sop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.sop-card {
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sop-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--tcr-violet);
+  box-shadow: 0 10px 24px rgba(31, 31, 31, 0.06);
+}
+
+.sop-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sop-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--retro-black);
+  color: var(--addison);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.role-pill {
+  background: var(--addison-soft);
+  color: var(--tcr-violet-dark);
+  border: 1px solid rgba(107, 62, 223, 0.18);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.sop-card h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.sop-card p {
+  font-size: 14px;
+  color: var(--graphite);
+  margin: 0;
+}
+
+.sop-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cloud);
+}
+
+.card-link-main {
+  color: var(--tcr-violet);
+  font-weight: 600;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.card-link-main:hover { text-decoration: underline; }
+
+.card-link-doc {
+  color: var(--graphite);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.card-link-doc:hover { color: var(--retro-black); text-decoration: underline; }
+
+/* Brand Palette Strip on Hub */
+.brand-strip {
+  margin-top: 40px;
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--graphite);
+}
+
+.swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--smoke);
+}
+
+/* SOP Page Layout */
+.page-shell {
+  max-width: 1220px;
+  margin: 28px auto 64px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 76px;
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.sidebar-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--graphite);
+  font-weight: 600;
+  padding: 4px 10px 10px;
+  border-bottom: 1px solid var(--cloud);
+  margin-bottom: 8px;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--graphite);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.nav-list a:hover {
+  background: var(--cloud);
+  color: var(--retro-black);
+}
+
+.nav-list a.active {
+  background: var(--retro-black);
+  color: var(--white);
+}
+
+.nav-list a.active .nav-num {
+  color: var(--addison);
+}
+
+.nav-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--space);
+  min-width: 18px;
+}
+
+/* SOP Content Card */
+.doc-card {
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.doc-banner {
+  background: var(--retro-black);
+  color: var(--white);
+  padding: 28px 36px;
+  border-bottom: 4px solid var(--addison);
+}
+
+.doc-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.doc-banner h1 {
+  color: var(--white);
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.18;
+  margin: 0;
+}
+
+.doc-body {
+  padding: 32px 36px 40px;
+}
+
+.doc-body h1:first-child { display: none; }
+
+.doc-body h2 {
+  font-size: 21px;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cloud);
+}
+
+.doc-body h3 {
+  font-size: 16.5px;
+  margin: 22px 0 8px;
+  color: var(--retro-black);
+}
+
+.doc-body p {
+  margin: 0 0 14px;
+  color: #2B2D36;
+}
+
+.doc-body ul, .doc-body ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.doc-body li {
+  margin-bottom: 6px;
+  color: #2B2D36;
+}
+
+.doc-body hr {
+  border: none;
+  border-top: 1px solid var(--smoke);
+  margin: 24px 0;
+}
+
+.doc-body blockquote {
+  margin: 16px 0 20px;
+  padding: 16px 20px;
+  background: var(--addison-soft);
+  border-left: 4px solid var(--tcr-violet);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--retro-black);
+}
+
+.doc-body blockquote p:last-child { margin-bottom: 0; }
+
+.doc-body pre {
+  position: relative;
+  background: var(--retro-black);
+  color: #F5F6FA;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 14px 0 20px;
+}
+
+.doc-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--cloud);
+  color: var(--tcr-violet-dark);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.doc-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-md);
+}
+
+.doc-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.doc-body th {
+  background: var(--cloud);
+  color: var(--retro-black);
+  font-weight: 600;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--smoke);
+}
+
+.doc-body td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--cloud);
+  vertical-align: top;
+}
+
+.doc-body tr:last-child td { border-bottom: none; }
+
+
+.warn-callout {
+  margin: 18px 0 22px;
+  padding: 14px 18px;
+  background: #FFF9EB;
+  border: 1px solid #F2D28B;
+  border-left: 4px solid #C88A16;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: #4A3100;
+  font-size: 14.5px;
+}
+
+.tbd-badge {
+  display: inline-block;
+  background: #FFF3D6;
+  color: #8A5300;
+  border: 1px solid #F2D28B;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 5px;
+  letter-spacing: 0;
+}
+
+.doc-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 36px;
+  background: var(--cloud);
+  border-top: 1px solid var(--smoke);
+  flex-wrap: wrap;
+}
+
+.footer-credit {
+  text-align: center;
+  color: var(--graphite);
+  font-size: 12.5px;
+  padding: 12px 24px 36px;
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+  .doc-banner, .doc-body, .doc-footer-nav {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media print {
+  body { background: #FFFFFF; font-size: 12pt; }
+  .topbar, .sidebar, .doc-footer-nav, .no-print { display: none !important; }
+  .page-shell { display: block; margin: 0; padding: 0; max-width: 100%; }
+  .doc-card { border: none; }
+  .doc-banner { background: #FFFFFF; color: #1F1F1F; border-bottom: 2px solid #1F1F1F; padding: 0 0 14px; }
+  .doc-banner h1 { color: #1F1F1F; }
+  .doc-body { padding: 16px 0 0; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="./index.html">
+      <svg class="tcr-logo" viewBox="0 0 340 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Top Creator Reserve">
+  <circle cx="22" cy="22" r="19" stroke="#D0B1F8" stroke-width="3.2" fill="#1F1F1F"/>
+  <text x="22" y="26.5" text-anchor="middle" font-family="'Geist', sans-serif" font-weight="700" font-size="13.5" letter-spacing="-0.02em" fill="#D0B1F8">TCR</text>
+  <text x="54" y="27" font-family="'Geist', sans-serif" font-weight="600" font-size="16" letter-spacing="0.16em" fill="#FFFFFF">TOP CREATOR RESERVE</text>
+</svg>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="./index.html">SOP Hub</a>
+      <a class="btn btn-ghost" href="https://docs.google.com/document/d/15YK-qm9hrxLakFOJFoH4DNwPhKbIxh2qlKuFfrO3HCw/edit?usp=drivesdk" target="_blank" rel="noopener">Open Google Doc</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="sidebar">
+  <div class="sidebar-title">Top Creator Reserve SOPs</div>
+  <ul class="nav-list">
+    <li><a href="./index.html" class=""><span class="nav-num">HUB</span> All SOPs Overview</a></li><li><a href="./01-foundations-offer-icp.html" class=""><span class="nav-num">01</span> Foundations, Offer &amp; ICP</a></li><li><a href="./02-setter-speed-to-lead.html" class=""><span class="nav-num">02</span> Funnel, Speed-to-Lead &amp; Setter</a></li><li><a href="./03-closer-sales-process.html" class=""><span class="nav-num">03</span> Closer Call Process &amp; Pitch</a></li><li><a href="./04-objection-handling.html" class=""><span class="nav-num">04</span> Objection Handling</a></li><li><a href="./05-crm-pipeline-disposition.html" class=""><span class="nav-num">05</span> CRM, Pipeline &amp; Disposition</a></li><li><a href="./06-followup-payments.html" class="active"><span class="nav-num">06</span> Follow-Up &amp; Payments</a></li><li><a href="./07-kpis-eod-call-qa.html" class=""><span class="nav-num">07</span> KPIs, EOD &amp; Call QA</a></li><li><a href="./08-hiring-onboarding-ramp.html" class=""><span class="nav-num">08</span> Hiring &amp; 30-Day Ramp</a></li>
+  </ul>
+</aside>
+    <article class="doc-card">
+      <div class="doc-banner">
+        <div class="doc-banner-meta">
+          <span class="hero-badge" style="margin:0;">SOP 06</span>
+          <span class="role-pill" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.2);">Closers &amp; Setters</span>
+          <span style="color:#9DA2B3;font-size:12.5px;">Siren Strategic Media</span>
+        </div>
+        <h1>Follow-Up, No-Show Recovery &amp; Payment Collection SOP</h1>
+      </div>
+      <div class="doc-body">
+        <h1>06 - Follow-Up, No-Show Recovery &amp; Payment Collection SOP</h1>
+<p><em>v2, built for fast webinar-cycle recovery and clean payment collection.</em></p>
+<h2>No-Show Recovery Protocol</h2>
+<p>When a prospect isn't in the Zoom room on time, move fast:</p>
+<ul>
+<li><strong>At 2 to 3 minutes:</strong> Text directly on SendBlue: <em>"Hey [Name], any trouble joining? Here's our Zoom link: [Link]"</em></li>
+<li><strong>At 5 minutes:</strong> Call her directly. If no answer, leave a quick 15-second voicemail and text that you can hold the room 5 more minutes or grab another slot today/tomorrow.</li>
+<li><strong>At 10 minutes:</strong> Close the room, move her to <strong>No-Show / Reschedule</strong> in GHL, and ping the setter.</li>
+<li><strong>8 hours later:</strong> <em>"Hey [Name], still with me? January spots are capped at 20 and I want to make sure you don't lose your slot. Does [Time A] or [Time B] work to reconnect?"</em></li>
+<li><strong>24 hours later:</strong> Call + text: <em>"Did you give up on the creator income idea, or just need a quick reschedule?"</em></li>
+<li><strong>48 hours later (final touch):</strong> <em>"Last check-in before I release your strategy call spot. Still want to chat this week, or should I close out your file for now?"</em></li>
+<li><strong>No reply after 48 hours:</strong> Move to Nurture and stop chasing.</li>
+</ul>
+<hr />
+<h2>Follow-Up Cadence for Unclosed Calls</h2>
+<p>Webinar momentum fades fast. Don't put unclosed prospects on a slow 30-day drip. Every lead in <strong>Follow-Up / Pending</strong> needs a dated next touch in GHL:</p>
+<ul>
+<li><strong>Same day (within 2 hours):</strong> <em>"Really enjoyed talking today [Name]. Based on [specific goal she shared], here's the quick recap and your link whenever you're ready: [Link]. Looking forward to catching up [scheduled callback time]."</em></li>
+<li><strong>Day 1 (no response):</strong> Call + text checking directly on the specific blocker (partner chat, Convos financing status, schedule).</li>
+<li><strong>Day 2:</strong> Value-add text. Send a real student win or a quick voice note tied back to her goal. No <em>"just checking in"</em> texts.</li>
+<li><strong>Day 4:</strong> Direct call + text noting remaining January spots out of the 20-student cap.</li>
+<li><strong>Day 7 (breakup):</strong> <em>"Hey [Name], don't want to keep bugging you. If timing's off for January, totally understand. Going to close out your spot for now, door's open whenever you're ready."</em></li>
+</ul>
+<hr />
+<h2>Closing &amp; Payment Collection</h2>
+<ul>
+<li><strong>Yes:</strong> Drop the payment link in Zoom chat and stay on the call until payment confirms AND the agreement is signed. Never hang up and hope she pays later.</li>
+<li><strong>Maybe:</strong> <em>"What would need to be true for this to be a yes today?"</em></li>
+<li><strong>No:</strong> <em>"What's the main thing holding you back? Want to make sure I didn't miss something."</em></li>
+</ul>
+<h3>Payment Priority Order</h3>
+<ol>
+<li><strong>$8,000 PIF</strong> (Stripe)</li>
+<li><strong>$8,000 50/50 Split</strong> ($4,000 today + $4,000 auto-billed in 30 days)</li>
+<li><strong>Convos (Scar) Financing</strong> (run live on Zoom; flag any approval failures or friction immediately so Mist/JJ can fix bottlenecks)</li>
+<li><strong>$4,000 Group Tier</strong> (only after $8K is a firm no)</li>
+</ol>
+<h3>Declined Cards</h3>
+<p>Keep it calm and normal: <em>"Bank probably flagged it as an unusual amount, happens all the time on larger payments. Usually replying YES to their fraud text or splitting across two cards clears it right up."</em></p>
+<p>On every 50/50 split, confirm the exact 30-day auto-charge date out loud on the call so there are zero surprise disputes.</p>
+<div class="warn-callout">⚠️ <strong>Confirm with Mist before launch:</strong> Exact Convos financing walkthrough link, and who owns chasing failed 30-day second payments (Mist vs. CSM).</div>
+<hr />
+<h2>Refund Requests &amp; Escalations</h2>
+<p>Sales reps <strong>never</strong> approve, promise, or deny a refund or cancellation.</p>
+<p>If a student or prospect texts or emails you asking for a refund:
+1. Stay calm and reply quickly without arguing: <em>"Thanks for reaching out [Name]. I want to make sure this is handled properly, so I'm looping in our leadership team right now and they'll follow up with you directly."</em>
+2. Escalate immediately in Internal Discord / WhatsApp to <strong>JJ, Mist, and Kaitlin</strong> with her name, email, enrollment date, tier, screenshot of her message, and the original Fathom sales call link.
+3. Log it in GHL notes. Never delete messages or edit old notes.</p>
+      </div>
+      <nav class="doc-footer-nav">
+        <a class="btn btn-outline" href="./05-crm-pipeline-disposition.html">&larr; 05: CRM, Pipeline &amp; Disposition</a>
+        <a class="btn btn-primary" href="./07-kpis-eod-call-qa.html">07: KPIs, EOD &amp; Call QA &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer-credit">
+    Top Creator Reserve by Siren Strategic Media | Sales Team Handbook | Sales.io
+  </footer>
+</body>
+</html>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 - Sales Team Foundations, Offer &amp; ICP SOP | Top Creator Reserve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  /* Siren / Top Creator Reserve Primary Palette */
+  --white: #FFFFFF;
+  --addison: #D0B1F8;
+  --addison-soft: #F5EEFE;
+  --retro-black: #1F1F1F;
+  --tcr-violet: #6B3EDF;
+  --tcr-violet-dark: #542BC2;
+
+  /* Siren Grayscale Palette */
+  --graphite: #6E7180;
+  --space: #9DA2B3;
+  --steel: #BCBFCC;
+  --smoke: #D3D6E0;
+  --cloud: #EDEFF7;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--retro-black);
+  background: var(--cloud);
+  font-size: 15.5px;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.03em;
+  color: var(--retro-black);
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.caption {
+  letter-spacing: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--retro-black);
+  color: var(--white);
+  border-bottom: 1px solid rgba(208, 177, 248, 0.22);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.tcr-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--addison);
+  color: var(--retro-black);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #DFC7FA;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--retro-black);
+  border-color: var(--smoke);
+}
+
+.btn-outline:hover {
+  border-color: var(--tcr-violet);
+  color: var(--tcr-violet);
+}
+
+/* Hub Layout */
+.hub-hero {
+  background: var(--retro-black);
+  color: var(--white);
+  padding: 52px 24px 48px;
+  border-bottom: 4px solid var(--addison);
+}
+
+.hub-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--addison);
+  color: var(--retro-black);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hub-hero h1 {
+  color: var(--white);
+  font-size: clamp(32px, 4.5vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.hub-hero p {
+  color: var(--steel);
+  font-size: 17px;
+  max-width: 680px;
+  margin: 0 0 28px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(208, 177, 248, 0.25);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--addison);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.03em;
+}
+
+.stat-sub {
+  font-size: 12.5px;
+  color: var(--space);
+  margin-top: 2px;
+}
+
+.hub-container {
+  max-width: 1120px;
+  margin: 36px auto 64px;
+  padding: 0 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.section-header span {
+  color: var(--graphite);
+  font-size: 13.5px;
+}
+
+.sop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.sop-card {
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sop-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--tcr-violet);
+  box-shadow: 0 10px 24px rgba(31, 31, 31, 0.06);
+}
+
+.sop-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sop-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--retro-black);
+  color: var(--addison);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.role-pill {
+  background: var(--addison-soft);
+  color: var(--tcr-violet-dark);
+  border: 1px solid rgba(107, 62, 223, 0.18);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.sop-card h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.sop-card p {
+  font-size: 14px;
+  color: var(--graphite);
+  margin: 0;
+}
+
+.sop-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cloud);
+}
+
+.card-link-main {
+  color: var(--tcr-violet);
+  font-weight: 600;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.card-link-main:hover { text-decoration: underline; }
+
+.card-link-doc {
+  color: var(--graphite);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.card-link-doc:hover { color: var(--retro-black); text-decoration: underline; }
+
+/* Brand Palette Strip on Hub */
+.brand-strip {
+  margin-top: 40px;
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--graphite);
+}
+
+.swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--smoke);
+}
+
+/* SOP Page Layout */
+.page-shell {
+  max-width: 1220px;
+  margin: 28px auto 64px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 76px;
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.sidebar-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--graphite);
+  font-weight: 600;
+  padding: 4px 10px 10px;
+  border-bottom: 1px solid var(--cloud);
+  margin-bottom: 8px;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--graphite);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.nav-list a:hover {
+  background: var(--cloud);
+  color: var(--retro-black);
+}
+
+.nav-list a.active {
+  background: var(--retro-black);
+  color: var(--white);
+}
+
+.nav-list a.active .nav-num {
+  color: var(--addison);
+}
+
+.nav-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--space);
+  min-width: 18px;
+}
+
+/* SOP Content Card */
+.doc-card {
+  background: var(--white);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.doc-banner {
+  background: var(--retro-black);
+  color: var(--white);
+  padding: 28px 36px;
+  border-bottom: 4px solid var(--addison);
+}
+
+.doc-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.doc-banner h1 {
+  color: var(--white);
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.18;
+  margin: 0;
+}
+
+.doc-body {
+  padding: 32px 36px 40px;
+}
+
+.doc-body h1:first-child { display: none; }
+
+.doc-body h2 {
+  font-size: 21px;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cloud);
+}
+
+.doc-body h3 {
+  font-size: 16.5px;
+  margin: 22px 0 8px;
+  color: var(--retro-black);
+}
+
+.doc-body p {
+  margin: 0 0 14px;
+  color: #2B2D36;
+}
+
+.doc-body ul, .doc-body ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.doc-body li {
+  margin-bottom: 6px;
+  color: #2B2D36;
+}
+
+.doc-body hr {
+  border: none;
+  border-top: 1px solid var(--smoke);
+  margin: 24px 0;
+}
+
+.doc-body blockquote {
+  margin: 16px 0 20px;
+  padding: 16px 20px;
+  background: var(--addison-soft);
+  border-left: 4px solid var(--tcr-violet);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--retro-black);
+}
+
+.doc-body blockquote p:last-child { margin-bottom: 0; }
+
+.doc-body pre {
+  position: relative;
+  background: var(--retro-black);
+  color: #F5F6FA;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 14px 0 20px;
+}
+
+.doc-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--cloud);
+  color: var(--tcr-violet-dark);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.doc-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius-md);
+}
+
+.doc-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.doc-body th {
+  background: var(--cloud);
+  color: var(--retro-black);
+  font-weight: 600;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--smoke);
+}
+
+.doc-body td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--cloud);
+  vertical-align: top;
+}
+
+.doc-body tr:last-child td { border-bottom: none; }
+
+
+.warn-callout {
+  margin: 18px 0 22px;
+  padding: 14px 18px;
+  background: #FFF9EB;
+  border: 1px solid #F2D28B;
+  border-left: 4px solid #C88A16;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: #4A3100;
+  font-size: 14.5px;
+}
+
+.tbd-badge {
+  display: inline-block;
+  background: #FFF3D6;
+  color: #8A5300;
+  border: 1px solid #F2D28B;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 5px;
+  letter-spacing: 0;
+}
+
+.doc-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 36px;
+  background: var(--cloud);
+  border-top: 1px solid var(--smoke);
+  flex-wrap: wrap;
+}
+
+.footer-credit {
+  text-align: center;
+  color: var(--graphite);
+  font-size: 12.5px;
+  padding: 12px 24px 36px;
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+  .doc-banner, .doc-body, .doc-footer-nav {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media print {
+  body { background: #FFFFFF; font-size: 12pt; }
+  .topbar, .sidebar, .doc-footer-nav, .no-print { display: none !important; }
+  .page-shell { display: block; margin: 0; padding: 0; max-width: 100%; }
+  .doc-card { border: none; }
+  .doc-banner { background: #FFFFFF; color: #1F1F1F; border-bottom: 2px solid #1F1F1F; padding: 0 0 14px; }
+  .doc-banner h1 { color: #1F1F1F; }
+  .doc-body { padding: 16px 0 0; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="./index.html">
+      <svg class="tcr-logo" viewBox="0 0 340 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Top Creator Reserve">
+  <circle cx="22" cy="22" r="19" stroke="#D0B1F8" stroke-width="3.2" fill="#1F1F1F"/>
+  <text x="22" y="26.5" text-anchor="middle" font-family="'Geist', sans-serif" font-weight="700" font-size="13.5" letter-spacing="-0.02em" fill="#D0B1F8">TCR</text>
+  <text x="54" y="27" font-family="'Geist', sans-serif" font-weight="600" font-size="16" letter-spacing="0.16em" fill="#FFFFFF">TOP CREATOR RESERVE</text>
+</svg>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="./index.html">SOP Hub</a>
+      <a class="btn btn-ghost" href="https://docs.google.com/document/d/13lJvMWf6ROJjnXefG0IoKFDZhVKSbrJm6NMVSvs1omE/edit?usp=drivesdk" target="_blank" rel="noopener">Open Google Doc</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="sidebar">
+  <div class="sidebar-title">Top Creator Reserve SOPs</div>
+  <ul class="nav-list">
+    <li><a href="./index.html" class=""><span class="nav-num">HUB</span> All SOPs Overview</a></li><li><a href="./01-foundations-offer-icp.html" class="active"><span class="nav-num">01</span> Foundations, Offer &amp; ICP</a></li><li><a href="./02-setter-speed-to-lead.html" class=""><span class="nav-num">02</span> Funnel, Speed-to-Lead &amp; Setter</a></li><li><a href="./03-closer-sales-process.html" class=""><span class="nav-num">03</span> Closer Call Process &amp; Pitch</a></li><li><a href="./04-objection-handling.html" class=""><span class="nav-num">04</span> Objection Handling</a></li><li><a href="./05-crm-pipeline-disposition.html" class=""><span class="nav-num">05</span> CRM, Pipeline &amp; Disposition</a></li><li><a href="./06-followup-payments.html" class=""><span class="nav-num">06</span> Follow-Up &amp; Payments</a></li><li><a href="./07-kpis-eod-call-qa.html" class=""><span class="nav-num">07</span> KPIs, EOD &amp; Call QA</a></li><li><a href="./08-hiring-onboarding-ramp.html" class=""><span class="nav-num">08</span> Hiring &amp; 30-Day Ramp</a></li>
+  </ul>
+</aside>
+    <article class="doc-card">
+      <div class="doc-banner">
+        <div class="doc-banner-meta">
+          <span class="hero-badge" style="margin:0;">SOP 01</span>
+          <span class="role-pill" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.2);">All Roles</span>
+          <span style="color:#9DA2B3;font-size:12.5px;">Siren Strategic Media</span>
+        </div>
+        <h1>Sales Team Foundations, Offer &amp; ICP SOP</h1>
+      </div>
+      <div class="doc-body">
+        <h1>01 - Sales Team Foundations, Offer &amp; ICP SOP</h1>
+<p><em>v2, built from Kaitlin Fong's January 2027 webinar launch plan and kickoff notes. Read fully before your first call. Reference it daily.</em></p>
+<h2>Foundations of Your Role</h2>
+<h3>Company Mission</h3>
+<p><strong>Top Creator Reserve (by Siren Strategic Media) helps women break into paid UGC and partner tech brand deals, build consistent content output, and turn social media into real monthly income.</strong></p>
+<p>Kaitlin's webinar and content do the heavy lifting of building trust before anyone ever gets on a call with you. A lead who books has registered off paid ads or one of our 7 UGC creators, sat through Kaitlin's live training, and raised her hand. You are not convincing a stranger. You are the next step in something Kaitlin already started.</p>
+<h3>Why This Matters</h3>
+<p>Most people trying to break into UGC are doing it completely alone. They are guessing on hooks, cold-pitching brands that never reply, burning out after a few weeks, and wondering if they are wasting their time. Top Creator Reserve replaces that guesswork with a real system, live coaching, 1:1 support, and partner tech deal flow.</p>
+<h3>How Top Creator Reserve Sells</h3>
+<ul>
+<li><strong>Move fast.</strong> Cold webinar traffic cools off quickly. Speed-to-lead under 5 minutes is how a $10K webinar turns into a $100K+ launch.</li>
+<li><strong>Lead with the $8K offer.</strong> Pitch the Group + 1:1 tier on every call. Only step down when you have to, and never invent discounts.</li>
+<li><strong>Sell fit, not hype.</strong> We cap January at 20 new students so everyone actually gets support. Do not force-close someone who refuses to get on camera or won't put in the work.</li>
+<li><strong>Own your numbers.</strong> Show rate, close rate, cash collected, CRM hygiene, all of it.</li>
+</ul>
+<h3>The Team</h3>
+<ul>
+<li><strong>Kaitlin Fong:</strong> Founder and head coach. Runs the webinars, 1:1 roadmap strategy calls, group office hours, and final interview sign-off.</li>
+<li><strong>Mist (Michael Stegnerski):</strong> Growth Ops. Handles day-to-day ops handoff, funnel tech, ads, and launch logistics.</li>
+<li><strong>Ayden Lum:</strong> Growth Ops &amp; Analytics. Runs the KPI dashboard and reporting.</li>
+<li><strong>JJ Hernandez (Sales.io):</strong> Sales management. Runs hiring, training, daily call review, and KPI accountability.</li>
+<li><strong>Creator Success Manager (CSM):</strong> Runs bi-weekly 1:1 check-in calls and daily message support for $8K members.</li>
+<li><strong>Faaiz &amp; Stephanie:</strong> UGC creator campaign management (7 creators with UTM links) and content ops.</li>
+<li><strong>Sales Floor:</strong> 2 Closers + 2 Setters/Dialers. Female-only sales team, matching Kaitlin's all-female coach, internal, and student community.</li>
+</ul>
+<h3>Essential Tools</h3>
+<ul>
+<li><strong>GoHighLevel (GHL):</strong> CRM, pipeline, calendar, and lead intake for the January launch. (The team is also looking at Nenbase post-launch; the pipeline rules stay the same either way.)</li>
+<li><strong>SendBlue:</strong> SMS reminders and text outreach.</li>
+<li><strong>Zoom + Fathom.ai:</strong> All sales calls run on Zoom with camera on and Fathom recording enabled. Every call is recorded, no exceptions.</li>
+<li><strong>Stripe + Convos (Scar):</strong> Direct PIF/split payments on Stripe, monthly financing through Convos.</li>
+<li><strong>Internal Discord:</strong> Daily team workspace for EOD reports, call links, and new-student handoffs (separate from the student-facing Discord).</li>
+</ul>
+<div class="warn-callout">⚠️ <strong>Creator Success Manager name and exact live Stripe/Convos links are not finalized in the current notes.</strong> Confirm both with Mist before the January 3 webinar goes live.</div>
+<hr />
+<h2>The Offer</h2>
+<p><strong>Main deal size:</strong> $8,000 (6 months, USD) · <strong>Downsell:</strong> $4,000 (6 months) · <strong>Upsell:</strong> $16,000 (6 months) · <strong>January cap:</strong> 20 new students</p>
+<h3>Main Offer: Group + 1:1 Support ($8,000 / 6 Months)</h3>
+<p>Pitch this on every call. Break it down on the call as roughly <strong>$1,300/month</strong> over 6 months.</p>
+<ul>
+<li>5 live group coaching calls per week</li>
+<li>Full video bootcamp</li>
+<li>Private student Discord community</li>
+<li>Partner tech deal opportunities</li>
+<li><strong>1:1 strategy call with Kaitlin</strong> to build her personal roadmap</li>
+<li><strong>Ongoing 1:1 support from a Creator Success Manager</strong> (bi-weekly check-in calls + daily message support)</li>
+<li>Discounted access to masterminds and group trips</li>
+<li><strong>Placement Guarantee</strong> (details below)</li>
+</ul>
+<h3>Downsell: Group Only ($4,000 / 6 Months)</h3>
+<ul>
+<li>Includes: 5 group calls/week, video bootcamp, Discord community, partner deal opportunities.</li>
+<li>Does NOT include: 1:1 roadmap call with Kaitlin, ongoing CSM 1:1 support, or mastermind/trip discounts.</li>
+<li><strong>Rule:</strong> Only offer after $8K is a firm no on price (after you already tried the 50/50 split and Convos financing), OR if she straight up tells you she does not want 1:1 support. Never lead with $4K.</li>
+</ul>
+<h3>Upsell: Direct 1:1 with Kaitlin ($16,000 / 6 Months)</h3>
+<ul>
+<li>Everything in the $8K tier plus weekly 1:1 calls with Kaitlin and daily direct messaging with Kaitlin.</li>
+<li><strong>Rule:</strong> Never pitch by default. Only bring it up if she specifically asks for full weekly access to Kaitlin or is already making around $10K/month and wants to scale directly with her.</li>
+</ul>
+<h3>Other Products (Context Only)</h3>
+<ul>
+<li><strong>Virality Checklist (~$27):</strong> Low-ticket upsell right after webinar registration. Anyone who bought it is a warmer, higher-intent lead.</li>
+<li><strong>Video Editor Add-On (~$500/mo):</strong> AI editor or discounted human editor placement offered <em>inside</em> the program after a student lands a deal. <strong>Do not pitch this on sales calls.</strong></li>
+</ul>
+<h3>Payment Order</h3>
+<ol>
+<li><strong>Pay in Full:</strong> $8,000 today.</li>
+<li><strong>50/50 Split:</strong> $4,000 today, $4,000 in 30 days.</li>
+<li><strong>Financing:</strong> Monthly payment plan through Convos (Scar).</li>
+<li><strong>Downsell:</strong> $4,000 Group tier.</li>
+</ol>
+<div class="warn-callout">⚠️ <strong>Confirm with Kaitlin/Mist before launch:</strong> Whether the Placement Guarantee applies to the $4K Group tier, and whether a 2-pay split is allowed on $4K. Don't guess on a live call.</div>
+<hr />
+<h2>Placement Guarantee Rules</h2>
+<p>Top Creator Reserve guarantees <strong>placement on a partner tech deal</strong> as long as the student completes the program requirements written in her agreement (attending the required calls, watching the required bootcamp hours, applying to the required number of deals). If she completes everything and isn't placed, she gets a full refund.</p>
+<ul>
+<li><strong>Say this:</strong> <em>"As long as you show up, complete the program milestones in your agreement, and apply to the deals, we guarantee you get placed on a partner tech deal."</em></li>
+<li><strong>Never say this:</strong> Never guarantee a specific dollar income (no "you're guaranteed $5K/month" or "you'll make your money back in 30 days"), and never describe the guarantee as unconditional.</li>
+</ul>
+<div class="warn-callout">⚠️ <strong>Exact milestone numbers in the student agreement</strong> (call count, bootcamp hours, deal application count) are not listed in the launch doc yet. Pull the exact numbers from Kaitlin/Mist before running live calls so you quote them accurately.</div>
+<hr />
+<h2>Ideal Customer Profile (ICP)</h2>
+<h3>Who Fits Best</h3>
+<ul>
+<li>Women (moms, 9-to-5ers, students, career-changers) who want flexible, remote income through UGC and brand deals.</li>
+<li>Can put in <strong>around 2 hours a day</strong> (or batch filming on weekends).</li>
+<li>Attended Kaitlin's webinar (live or replay) and wants a clear roadmap and real deal flow instead of guessing alone.</li>
+</ul>
+<h3>Green Flags</h3>
+<ul>
+<li>Willing to get on camera (being nervous at first is totally fine and normal).</li>
+<li>Clear reason for wanting change (leaving a job she hates, being home with kids, financial breathing room).</li>
+<li>Coachable, asks real questions, has access to capital or financing.</li>
+<li>Bought the Virality Checklist or stayed to the end of the live webinar.</li>
+</ul>
+<h3>Red Flags &amp; Disqualifiers</h3>
+<ul>
+<li><strong>Faceless-only (Hard DQ):</strong> Strictly refuses to show her face on camera. Nervous is fine; faceless-only is not a fit.</li>
+<li><strong>No time, no willingness to execute:</strong> Won't commit ~2 hours/day or weekend batching.</li>
+<li><strong>Get-rich-quick mindset:</strong> Wants guaranteed monthly income with zero effort.</li>
+<li><strong>No path to pay:</strong> Cannot do PIF, 50/50 split, financing, or the $4K downsell.</li>
+</ul>
+      </div>
+      <nav class="doc-footer-nav">
+        <a class="btn btn-outline" href="./index.html">&larr; Back to SOP Hub</a>
+        <a class="btn btn-primary" href="./02-setter-speed-to-lead.html">02: Funnel, Speed-to-Lead &amp; Setter &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer-credit">
+    Top Creator Reserve by Siren Strategic Media | Sales Team Handbook | Sales.io
+  </footer>
+</body>
+</html>
